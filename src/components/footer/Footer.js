@@ -48,11 +48,11 @@ function Footer() {
   return (
     <>
       {/* <div className="bg-gray-900 py-12"> */}
-      <div className="bg-gradient-to-r from-stone-500  to-blue-900 py-12">
+      <div className="bg-gradient-to-r from-blue-900 to-blue-900 py-12">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 container px-5 md:px-0 mx-auto text-gray-200">
           <div className="col-span-1">
             <img
-              src={require("../../assets/logo.png")}
+              src={require("../../assets/white-logo.png")}
               className="h-20"
               alt="logo"
             />
@@ -78,7 +78,7 @@ function Footer() {
           </div>
           <div className="col-span-1 uppercase">
             <p className=" text-xl tracking-wider">Useful links</p>
-            <p className="bg-[#2f2483] h-1 mt-2 max-w-[80px] rounded-full"></p>
+            <p className="bg-[#E3020F] h-1 mt-2 max-w-[136px] rounded-full"></p>
             <div className="mt-7 space-y-3">
               {footer.usefulLinks.map((item, index) => (
                 <div
@@ -93,7 +93,7 @@ function Footer() {
           </div>
           <div className="col-span-1 uppercase">
             <p className=" text-xl tracking-wider">services</p>
-            <p className="bg-[#2f2483] h-1 mt-2 max-w-[80px] rounded-full"></p>
+            <p className="bg-[#E3020F] h-1 mt-2 max-w-[96px] rounded-full"></p>
             <div className="mt-7 space-y-3">
               {footer.services.map((item, index) => (
                 <div
@@ -108,7 +108,7 @@ function Footer() {
           </div>
           <div className="col-span-1">
             <p className=" text-xl tracking-wider uppercase">social links</p>
-            <p className="bg-[#2f2483] h-1 mt-2 max-w-[80px] rounded-full"></p>
+            <p className="bg-[#E3020F] h-1 mt-2 max-w-[138px] rounded-full"></p>
             <div className="mt-7 space-y-3">
               <div className="flex items-center justify-start gap-5">
                 <a
@@ -157,7 +157,7 @@ function Footer() {
                 Contact Us
               </Link>
               <p className="w-px bg-white h-7"></p>
-              <Link className="hover:text-red-600" to="/">
+              <Link className="hover:text-red-600" to="/privacy-policy">
                 Privacy Policy
               </Link>
               {/* <p className="w-px bg-white h-7"></p> */}

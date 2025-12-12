@@ -91,7 +91,7 @@ function Gallery() {
     <>
       <Header />
       <img
-        src={require("../assets/banners/1.webp")}
+        src={require("../assets/banners-2/Web-Banners-Gallary.webp")}
         className="w-full lg:h-[650px] object-cover"
         loading="lazy"
         alt="inusrance banner"

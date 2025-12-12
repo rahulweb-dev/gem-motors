@@ -71,7 +71,7 @@ function Contact() {
       </Helmet>
       <Header />
       <img
-        src={require("../assets/banners/1.webp")}
+        src={require("../assets/banners-2/Web-Banners-Contact Us.webp")}
         className="w-full lg:h-[650px] object-cover"
         loading="lazy"
         alt="inusrance banner"
@@ -152,7 +152,7 @@ function Contact() {
             </div>
           </div>
           <button
-            className="bg-purple-800 hover:bg-red-500 duration-500 text-white rounded py-2.5 px-5"
+            className="bg-[#1D3A8A] hover:bg-red-500 duration-500 text-white rounded py-2.5 px-5"
             type="submit"
             disabled={pattern.test(phone) && phone.length === 10 ? false : true}
           >

@@ -21,6 +21,7 @@ import Offers from "./screens/Offers";
 import EVitara from "./screens/e-vitara";
 import { HiMiniWrenchScrewdriver } from "react-icons/hi2";
 import DrivingSchool from "./screens/services/driving-school";
+import PrivacyPolicy from "./screens/services/PrivacyPolicy";
 
 function App() {
   const ScrollTop = () => {
@@ -49,6 +50,7 @@ function App() {
         <Route path="/thank-you" element={<Thankyou />} />
         <Route path="/awards" element={<Awards />} />
         <Route path="/gallery" element={<Gallery />} />
+         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/outlets" element={<Outlets />} />
         <Route path="/driving-school" element={<DrivingSchool />} />
         <Route path="*" element={"404 - Not Found"} />
@@ -57,7 +59,7 @@ function App() {
       <div class="fixed z-20 space-y-2 -translate-y-1/2 right-1 bottom-1/3 lg:right-0 ">
         <Link
           to={"/book-a-service"}
-          class="flex items-center flex-grow gap-2 px-4 py-2 text-sm text-center text-white duration-300 delay-100 translate-x-32 bg-red-500 border border-red-400 rounded-l-full shadow-lg cursor-pointer hover:translate-x-0 group"
+          class="flex items-center flex-grow gap-2 px-4 py-2 text-sm text-center text-white duration-300 delay-100 translate-x-32 bg-[#2E2583] border border-[#2E2583] rounded-l-full shadow-lg cursor-pointer hover:translate-x-0 group"
         >
           <HiMiniWrenchScrewdriver className="h-5 w-5" />
 
@@ -65,7 +67,7 @@ function App() {
         </Link>
         <Link
           to={"/contact-us"}
-          class="flex items-center flex-grow gap-2 px-4 py-2 text-sm text-center text-white duration-300 delay-100 translate-x-32 bg-red-500 border border-red-400 rounded-l-full shadow-lg cursor-pointer hover:translate-x-0 group"
+          class="flex items-center flex-grow gap-2 px-4 py-2 text-sm text-center text-white duration-300 delay-100 translate-x-32 bg-[#2E2583] border border-[#2E2583] rounded-l-full shadow-lg cursor-pointer hover:translate-x-0 group"
         >
           <RiSteering2Line className="h-6 w-6" />
 

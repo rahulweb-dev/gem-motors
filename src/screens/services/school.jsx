@@ -150,7 +150,7 @@ const RegisterInterest = () => {
                   pattern.test(phone) && phone.length === 10 ? false : true
                 }
                 onClick={handleSubmit}
-                className="w-full h-10 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-purple-900 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+                className="w-full h-10 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#1D3A8A] hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
               >
                 {loading ? (
                   <div className="flex items-center justify-center">

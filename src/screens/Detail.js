@@ -8,6 +8,8 @@ import { models } from "../json";
 import CurrencyFormatter from "../components/CurrencyFormatter";
 import { Helmet } from "react-helmet";
 import { BiDownload } from "react-icons/bi";
+import CarColorSelector from "../components/colorSelector";
+
 
 const Detail = () => {
   const { id } = useParams();
@@ -64,8 +66,12 @@ const Detail = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div className="lg:col-span-2 col-span-2 space-y-10">
               {/* Slider */}
-              <div className="rounded-lg overflow-hidden h-[200px] md:h-[500px]">
+              {/* <div className="rounded-lg overflow-hidden h-[200px] md:h-[500px]">
                 <Slider sliders={car?.banners} />
+              </div> */}
+              <div>
+                <CarColorSelector colors={car?.colors} />
+
               </div>
 
               <div className="space-y-4">

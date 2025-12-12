@@ -68,7 +68,7 @@ function Insurance() {
       </Helmet>
       <Header />
       <img
-        src={require("../../assets/insurance.png")}
+        src={require("../../assets/banners-2/Web-Banners-Insurance.webp")}
         loading="lazy"
         className="w-full lg:h-[550px] object-cover"
         alt="inusrance banner"
@@ -148,7 +148,7 @@ function Insurance() {
             </div>
           </div>
           <button
-            className="bg-blue-800 hover:bg-red-500 duration-500 text-white rounded py-2.5 px-5"
+            className="bg-[#1D3A8A] hover:bg-red-500 duration-500 text-white rounded py-2.5 px-5"
             type="submit"
             disabled={pattern.test(phone) && phone.length === 10 ? false : true}
           >

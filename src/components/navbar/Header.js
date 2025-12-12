@@ -1,6 +1,6 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { Popover, Tab, Transition } from "@headlessui/react";
-import { IoChevronDownOutline } from "react-icons/io5";
+import { IoChevronDownOutline, IoChevronUpOutline } from "react-icons/io5";
 import { HiOutlineMenuAlt1 } from "react-icons/hi";
 import { Link } from "react-router-dom";
 import { FaEnvelope, FaFacebookF, FaInstagram } from "react-icons/fa";
@@ -212,13 +212,16 @@ const TopHeader = () => {
   return (
     <div className="bg-red-600 text-white py-3 px-5 xl:px-0">
       <div className="max-w-screen-xl mx-auto sm:flex items-center sm:justify-between text-sm font-light">
-        <div className="flex items-center space-x-2">
-          <Link to="/book-a-service">Book a Service</Link>
-          <div className="h-5 w-[1px] rounded bg-white"></div>
-          <Link to="/offers">Offers</Link>
+        <div className="flex items-center space-x-2 md:text-sm">
+          <p className="font-semibold">
+            "Hyderabad's most reliable Maruti dealer"
+          </p>
         </div>
         <div className="flex items-center space-x-3">
-          <a href="mailto:srcg@gmail.com" className="flex items-center">
+          <a
+            href="mailto:srcg@gmail.com"
+            className="flex items-center font-semibold "
+          >
             <FaEnvelope className="mr-1" /> gemmaruti.com@gmail.com
           </a>
           <a
@@ -255,19 +258,26 @@ const TopHeader = () => {
 
 const MainHeader = () => {
   const [navbar, setNavbar] = useState(false);
-  const fixedNavbar = () => {
-    if (window.scrollY >= 100) {
-      setNavbar(true);
-    } else {
-      setNavbar(false);
-    }
-  };
-  window.addEventListener("scroll", fixedNavbar);
+  const [openChannels, setOpenChannels] = useState(false);
+  const [openServices, setOpenServices] = useState(false);
+  useEffect(() => {
+    const fixedNavbar = () => {
+      setNavbar(window.scrollY >= 100);
+    };
+
+    window.addEventListener("scroll", fixedNavbar);
+    // run once to set initial state
+    fixedNavbar();
+
+    return () => {
+      window.removeEventListener("scroll", fixedNavbar);
+    };
+  }, []);
   return (
     <div
       className={` ${
         navbar
-          ? " fixed top-0 z-20 w-full  shadow-2xl drop-shadow-2xl bg-white"
+          ? " fixed top-0 z-20 w-full   shadow-2xl drop-shadow-2xl bg-white"
           : "border-b"
       } hidden lg:block px-5 xl:px-0`}
     >
@@ -280,7 +290,7 @@ const MainHeader = () => {
                 <Link to="/">
                   <img
                     className="h-16 w-auto"
-                    src={require("../../assets/logo.png")}
+                    src={require("../../assets/logo.jpg")}
                     alt="logo"
                     loading="eager"
                   />
@@ -302,295 +312,265 @@ const MainHeader = () => {
                     <Link
                       key={page.name}
                       to={page.to}
-                      className="flex items-center text-sm font-medium text-black hover:text-black"
+                      className="flex items-center hover:text-red-600 text-sm font-medium text-black "
                     >
                       {page.name}
                     </Link>
                   ))}
 
-                  <Popover className="flex">
-                    {({ open }) => (
-                      <>
-                        <div className="relative flex">
-                          <Popover.Button
-                            className={classNames(
-                              open
-                                ? "border-[#051641] text-[#051641]"
-                                : "border-transparent text-black hover:text-black",
-                              "relative z-10 flex items-center transition-colors ease-out duration-200 text-sm font-medium border-b-2 -mb-px pt-px outline-none focus:outline-none"
-                            )}
-                          >
-                            Our Channels
-                            <IoChevronDownOutline
-                              className={classNames(
-                                open ? "text-[#051641]" : "text-black",
-                                "ml-1 h-4 w-4 group-hover:text-black"
-                              )}
-                            />
-                          </Popover.Button>
-                        </div>
+                  {/* OUR CHANNELS DROPDOWN - FIXED */}
+                  <Popover
+                    className="flex"
+                    onMouseEnter={() => setOpenChannels(true)}
+                    onMouseLeave={() => setOpenChannels(false)}
+                    open={openChannels}
+                  >
+                    <div className="relative flex">
+                      <Popover.Button
+                        className={classNames(
+                          openChannels
+                            ? "border-[#051641] text-red-600"
+                            : "border-transparent text-black ",
+                          "relative z-10 flex items-center transition-colors ease-out duration-200 text-sm font-medium border-b-2 -mb-px pt-px outline-none hover:text-red-600"
+                        )}
+                      >
+                        Our Channels
+                        {openChannels ? (
+                          <IoChevronUpOutline className="ml-1 h-4 w-4 text-[#051641] transition-transform duration-300" />
+                        ) : (
+                          <IoChevronDownOutline className="ml-1 h-4 w-4 text-black transition-transform duration-300" />
+                        )}
+                      </Popover.Button>
+                    </div>
 
-                        <Transition
-                          as={Fragment}
-                          enter="transition ease-out duration-200"
-                          enterFrom="opacity-0"
-                          enterTo="opacity-100"
-                          leave="transition ease-in duration-150"
-                          leaveFrom="opacity-100"
-                          leaveTo="opacity-0"
-                        >
-                          <Popover.Panel className="absolute top-full inset-x-0 text-sm text-gray-500 shadow z-10">
-                            <div
-                              className="absolute inset-0 top-1/2 bg-white "
-                              aria-hidden="true"
-                            />
+                    {/* Dropdown */}
+                    <Transition
+                      as={Fragment}
+                      show={openChannels}
+                      enter="transition ease-out duration-200"
+                      enterFrom="opacity-0"
+                      enterTo="opacity-100"
+                      leave="transition ease-in duration-150"
+                      leaveFrom="opacity-100"
+                      leaveTo="opacity-0"
+                    >
+                      <Popover.Panel className="absolute top-full inset-x-0 text-sm text-gray-500 shadow z-10 bg-white">
+                        <div className="relative pt-6 bg-white">
+                          <div className="max-w-screen-xl mx-auto px-8">
+                            {/* TAB GROUP */}
+                            <Tab.Group>
+                              <div className="grid grid-cols-4">
+                                {/* LEFT TABS */}
+                                <div className="col-span-1">
+                                  <Tab.List className="space-x-3">
+                                    {[
+                                      "Arena",
+                                      "Nexa",
+                                      "Commercial",
+                                      "Suzuki",
+                                    ].map((label, idx) => (
+                                      <Tab
+                                        key={idx}
+                                        className={({ selected }) =>
+                                          classNames(
+                                            selected
+                                              ? "bg-blue-600 text-white"
+                                              : "bg-gray-200 text-black hover:bg-blue-400 hover:text-white",
+                                            "mb-3 rounded-lg outline-none max-w-[260px] w-full ml-3 py-4 px-4"
+                                          )
+                                        }
+                                      >
+                                        {label}
+                                      </Tab>
+                                    ))}
+                                  </Tab.List>
+                                </div>
 
-                            <div className="relative pt-6 bg-white">
-                              <div className="max-w-screen-xl mx-auto px-8">
-                                <Tab.Group>
-                                  <div className="grid grid-cols-4">
-                                    <div className="col-span-1">
-                                      <Tab.List className="space-x-3">
-                                        <Tab
-                                          className={({ selected }) =>
-                                            selected
-                                              ? "bg-blue-600 text-white mb-3 rounded-lg outline-none max-w-[260px] w-full ml-3"
-                                              : "bg-gray-200 rounded-lg outline-none text-black hover:bg-blue-400 hover:text-white mb-3 max-w-[260px] w-full ml-3"
-                                          }
-                                        >
-                                          <p className="inline-flex py-4 px-4 text-sm font-medium text-center rounded-t-lg border-b-2 border-transparent group uppercase">
-                                            Arena
-                                          </p>
-                                        </Tab>
-                                        <Tab
-                                          className={({ selected }) =>
-                                            selected
-                                              ? "bg-black text-white mb-3 rounded-lg outline-none max-w-[260px] w-full"
-                                              : "bg-gray-200 rounded-lg outline-none text-black hover:bg-black hover:text-white mb-3 max-w-[260px] w-full"
-                                          }
-                                        >
-                                          <p className="inline-flex py-4 px-4 text-sm font-medium text-center group uppercase ">
-                                            Nexa
-                                          </p>
-                                        </Tab>
-                                        <Tab
-                                          className={({ selected }) =>
-                                            selected
-                                              ? "bg-red-600 text-white mb-3 rounded-lg outline-none max-w-[260px] w-full"
-                                              : "bg-gray-200 rounded-lg outline-none text-black hover:bg-red-400 hover:text-white mb-3 max-w-[260px] w-full"
-                                          }
-                                        >
-                                          <p className="inline-flex py-4 px-4 text-sm font-medium text-center group uppercase ">
-                                            Commercial
-                                          </p>
-                                        </Tab>
+                                {/* RIGHT CONTENT */}
+                                <div className="col-span-3 px-3">
+                                  <Tab.Panels>
+                                    {/* Arena */}
+                                    <Tab.Panel>
+                                      <div className="grid grid-cols-5 gap-4 gap-x-8 py-6">
+                                        {navigation.arena.map((item, i) => (
+                                          <div
+                                            key={i}
+                                            className="group relative text-base sm:text-sm"
+                                          >
+                                            <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
+                                              <img
+                                                src={item.img}
+                                                alt={i}
+                                                loading="lazy"
+                                                className="object-center object-cover mx-auto h-[115px] rounded-lg group-hover:opacity-75"
+                                              />
+                                            </div>
+                                            <a
+                                              href={item.link}
+                                              className="mt-3 block text-center font-medium text-gray-900"
+                                            >
+                                              <span
+                                                className="absolute z-10 inset-0"
+                                                aria-hidden="true"
+                                              />
+                                              {item.name}
+                                            </a>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </Tab.Panel>
 
-                                        <Tab
-                                          className={({ selected }) =>
-                                            selected
-                                              ? "bg-green-600 text-white mb-3 rounded-lg outline-none max-w-[260px] w-full"
-                                              : "bg-gray-200 rounded-lg outline-none text-black hover:bg-green-400 hover:text-white mb-3 max-w-[260px] w-full"
-                                          }
-                                        >
-                                          <p className="inline-flex py-4 px-4 text-sm font-medium text-center group uppercase ">
-                                            Suzuki
-                                          </p>
-                                        </Tab>
-                                      </Tab.List>
-                                    </div>
-                                    <div className="col-span-3 px-3">
-                                      <Tab.Panels>
-                                        {/* Arena */}
-                                        <Tab.Panel>
-                                          <div className="grid grid-cols-5 gap-4 gap-x-8 py-6">
-                                            {navigation.arena.map((item, i) => (
-                                              <div
-                                                key={i}
-                                                className="group relative text-base sm:text-sm"
-                                              >
-                                                <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
-                                                  <img
-                                                    src={item.img}
-                                                    alt={i}
-                                                    loading="lazy"
-                                                    className="object-center object-cover mx-auto h-[115px] rounded-lg group-hover:opacity-75"
-                                                  />
-                                                </div>
-                                                <a
-                                                  href={item.link}
-                                                  className="mt-3 block text-center font-medium text-gray-900"
-                                                >
-                                                  <span
-                                                    className="absolute z-10 inset-0"
-                                                    aria-hidden="true"
-                                                  />
-                                                  {item.name}
-                                                </a>
+                                    {/* Nexa */}
+                                    <Tab.Panel>
+                                      <div className="grid grid-cols-4 gap-4 gap-x-8 py-6">
+                                        {navigation.nexa.map((item, i) => (
+                                          <div
+                                            key={i}
+                                            className="group relative text-base sm:text-sm"
+                                          >
+                                            <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
+                                              <img
+                                                src={item.img}
+                                                loading="lazy"
+                                                alt={i}
+                                                className="object-center object-cover mx-auto rounded-lg"
+                                              />
+                                            </div>
+                                            <a
+                                              href={item.link}
+                                              className="mt-3 block text-center font-medium text-gray-900"
+                                            >
+                                              <span
+                                                className="absolute z-10 inset-0"
+                                                aria-hidden="true"
+                                              />
+                                              {item.name}
+                                            </a>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </Tab.Panel>
+                                    {/* commercial*/}
+                                    <Tab.Panel>
+                                      <div className="grid grid-cols-4 gap-4 gap-x-8 py-6">
+                                        {navigation.commercial.map(
+                                          (item, i) => (
+                                            <div
+                                              key={i}
+                                              className="group relative text-base sm:text-sm"
+                                            >
+                                              <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
+                                                <img
+                                                  src={item.img}
+                                                  loading="lazy"
+                                                  alt={i}
+                                                  className="object-center object-cover mx-auto rounded-lg"
+                                                />
                                               </div>
-                                            ))}
-                                          </div>
-                                        </Tab.Panel>
-
-                                        {/* Nexa */}
-                                        <Tab.Panel>
-                                          <div className="grid grid-cols-4 gap-4 gap-x-8 py-6">
-                                            {navigation.nexa.map((item, i) => (
-                                              <div
-                                                key={i}
-                                                className="group relative text-base sm:text-sm"
+                                              <a
+                                                href={item.link}
+                                                className="mt-3 block text-center font-medium text-gray-900"
                                               >
-                                                <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
-                                                  <img
-                                                    src={item.img}
-                                                    loading="lazy"
-                                                    alt={i}
-                                                    className="object-center object-cover mx-auto rounded-lg"
-                                                  />
-                                                </div>
-                                                <a
-                                                  href={item.link}
-                                                  className="mt-3 block text-center font-medium text-gray-900"
-                                                >
-                                                  <span
-                                                    className="absolute z-10 inset-0"
-                                                    aria-hidden="true"
-                                                  />
-                                                  {item.name}
-                                                </a>
-                                              </div>
-                                            ))}
+                                                <span
+                                                  className="absolute z-10 inset-0"
+                                                  aria-hidden="true"
+                                                />
+                                                {item.name}
+                                              </a>
+                                            </div>
+                                          )
+                                        )}
+                                      </div>
+                                    </Tab.Panel>
+                                    {/* suzuki */}
+                                    <Tab.Panel>
+                                      <div className="grid grid-cols-4 gap-4 gap-x-8 py-6">
+                                        {navigation.suzuki.map((item, i) => (
+                                          <div
+                                            key={i}
+                                            className="group relative text-base sm:text-sm"
+                                          >
+                                            <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
+                                              <img
+                                                src={item.img}
+                                                loading="lazy"
+                                                alt={i}
+                                                className="object-center object-cover mx-auto rounded-lg"
+                                              />
+                                            </div>
+                                            <a
+                                              href={item.link}
+                                              className="mt-3 block text-center font-medium text-gray-900"
+                                            >
+                                              <span
+                                                className="absolute z-10 inset-0"
+                                                aria-hidden="true"
+                                              />
+                                              {item.name}
+                                            </a>
                                           </div>
-                                        </Tab.Panel>
-
-                                        {/* Commercial */}
-                                        <Tab.Panel>
-                                          <div className="grid grid-cols-4 gap-4 gap-x-8 py-6">
-                                            {navigation.commercial.map(
-                                              (item, i) => (
-                                                <div
-                                                  key={i}
-                                                  className="group relative text-base sm:text-sm"
-                                                >
-                                                  <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
-                                                    <img
-                                                      src={item.img}
-                                                      loading="lazy"
-                                                      alt={i}
-                                                      className="object-center object-cover mx-auto rounded-lg"
-                                                    />
-                                                  </div>
-                                                  <a
-                                                    href={item.link}
-                                                    className="mt-3 block text-center font-medium text-gray-900"
-                                                  >
-                                                    <span
-                                                      className="absolute z-10 inset-0"
-                                                      aria-hidden="true"
-                                                    />
-                                                    {item.name}
-                                                  </a>
-                                                </div>
-                                              )
-                                            )}
-                                          </div>
-                                        </Tab.Panel>
-
-                                        {/* CNG */}
-                                        <Tab.Panel>
-                                          <div className="grid grid-cols-4 gap-4 gap-x-8 py-6">
-                                            {navigation.suzuki.map(
-                                              (item, i) => (
-                                                <div
-                                                  key={i}
-                                                  className="group relative text-base sm:text-sm"
-                                                >
-                                                  <div className="aspect-w-1 aspect-h-1 rounded-lg bg-gray-100 overflow-hidden group-hover:opacity-75">
-                                                    <img
-                                                      src={item.img}
-                                                      loading="lazy"
-                                                      alt={i}
-                                                      className="object-center object-cover mx-auto rounded-lg"
-                                                    />
-                                                  </div>
-                                                  <a
-                                                    href={item.link}
-                                                    className="mt-3 block text-center font-medium text-gray-900"
-                                                  >
-                                                    <span
-                                                      className="absolute z-10 inset-0"
-                                                      aria-hidden="true"
-                                                    />
-                                                    {item.name}
-                                                  </a>
-                                                </div>
-                                              )
-                                            )}
-                                          </div>
-                                        </Tab.Panel>
-                                      </Tab.Panels>
-                                    </div>
-                                  </div>
-                                </Tab.Group>
+                                        ))}
+                                      </div>
+                                    </Tab.Panel>
+                                  </Tab.Panels>
+                                </div>
                               </div>
-                            </div>
-                          </Popover.Panel>
-                        </Transition>
-                      </>
-                    )}
-                  </Popover>
-
-                  <Popover className="flex">
-                    {({ open }) => (
-                      <>
-                        <div className="relative flex">
-                          <Popover.Button
-                            className={classNames(
-                              open
-                                ? "border-[#051641] text-[#051641]"
-                                : "border-transparent text-black hover:text-black",
-                              "relative z-10 flex items-center transition-colors ease-out duration-200 text-sm font-medium border-b-2 -mb-px pt-px outline-none focus:outline-none"
-                            )}
-                          >
-                            Services
-                            <IoChevronDownOutline
-                              className={classNames(
-                                open ? "text-[#051641]" : "text-black",
-                                "ml-1 h-4 w-4 group-hover:text-black"
-                              )}
-                            />
-                          </Popover.Button>
+                            </Tab.Group>
+                          </div>
                         </div>
-
-                        <Transition
-                          as={Fragment}
-                          enter="transition ease-out duration-200"
-                          enterFrom="opacity-0"
-                          enterTo="opacity-100"
-                          leave="transition ease-in duration-150"
-                          leaveFrom="opacity-100"
-                          leaveTo="opacity-0"
-                        >
-                          <Popover.Panel className="absolute top-full -ml-6 text-sm shadow rounded overflow-hidden w-full max-w-[130px]">
-                            <div
-                              className="absolute inset-0 top-1/2 bg-white"
-                              aria-hidden="true"
-                            />
-                            {navigation.servicepages.map((item, index) => (
-                              <Link to={item.to} key={index}>
-                                <p className="relative p-3 hover:bg-gray-100 bg-white z-10">
-                                  {item.name}
-                                </p>
-                              </Link>
-                            ))}
-                          </Popover.Panel>
-                        </Transition>
-                      </>
-                    )}
+                      </Popover.Panel>
+                    </Transition>
                   </Popover>
+
+                  {/* SERVICES DROPDOWN - FIXED */}
+                  <div
+                    onMouseEnter={() => setOpenServices(true)}
+                    onMouseLeave={() => setOpenServices(false)}
+                    className="flex"
+                  >
+                    <Popover className="flex" open={openServices}>
+                      <Popover.Button
+                        className={classNames(
+                          openServices
+                            ? "border-[#051641] text-red-600"
+                            : "border-transparent text-black hover:text-red-600",
+                          "relative z-10 flex hover:text-red-600 items-center transition-colors ease-out duration-200 text-sm font-medium border-b-2 -mb-px pt-px outline-none"
+                        )}
+                      >
+                        Services
+                        {openServices ? (
+                          <IoChevronUpOutline className="ml-1 h-4 w-4 text-[#051641] transition-transform duration-300" />
+                        ) : (
+                          <IoChevronDownOutline className="ml-1 h-4 w-4 text-black transition-transform duration-300" />
+                        )}
+                      </Popover.Button>
+
+                      <Transition
+                        as={Fragment}
+                        show={openServices}
+                        enter="transition ease-out duration-200"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="transition ease-in duration-150"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                      >
+                        <Popover.Panel className="absolute top-full -ml-6 text-sm shadow rounded overflow-hidden w-full max-w-[130px] bg-white z-20">
+                          {navigation.servicepages.map((item, index) => (
+                            <Link to={item.to} key={index}>
+                              <p className="relative p-3 hover:bg-gray-100 hover:text-red-600 bg-white">
+                                {item.name}
+                              </p>
+                            </Link>
+                          ))}
+                        </Popover.Panel>
+                      </Transition>
+                    </Popover>
+                  </div>
 
                   <Link
                     to="/outlets"
-                    className="flex items-center text-sm font-medium "
+                    className="flex items-center text-sm font-medium hover:text-red-600 "
                   >
                     Outlets
                   </Link>
@@ -604,14 +584,14 @@ const MainHeader = () => {
 
                   <Link
                     to="/gallery"
-                    className="flex items-center text-sm font-medium "
+                    className="flex items-center text-sm font-medium hover:text-red-600"
                   >
                     Gallery
                   </Link>
 
                   <Link
                     to="/contact-us"
-                    className="flex items-center text-sm font-medium "
+                    className="flex items-center text-sm font-medium hover:text-red-600"
                   >
                     Contact
                   </Link>

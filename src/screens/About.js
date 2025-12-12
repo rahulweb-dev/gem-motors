@@ -73,9 +73,7 @@ const About = () => {
       <div className="px-5 lg:px-0">
         <div className="container mx-auto mt-16 mb-8">
           <div className="flex justify-center">
-            <p className="bg-red-600 text-white rounded-full px-7 py-2">
-              About us
-            </p>
+            <h2 className="text-2xl font-semibold text-[#DC2627]">About Us</h2>
           </div>
           <p className="uppercase font-semibold text-4xl text-center mt-3">
             Welcome to GEM motors

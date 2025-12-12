@@ -101,7 +101,7 @@ function Finance() {
       </Helmet>
       <Header />
       <img
-        src={require("../../assets/banners/Makers_Of_Suv_Web.jpeg")}
+        src={require("../../assets/banners-2/Web-Banners-Finanace.webp")}
         className="w-full lg:h-[590px] object-cover"
         loading="lazy"
         alt="inusrance banner"
@@ -309,7 +309,7 @@ function Finance() {
                 </div>
               </div>
               <button
-                className="bg-purple-900 text-white rounded py-2.5 px-5"
+                className="bg-[#1D3A8A] hover:bg-red-500 text-white rounded py-2.5 px-5"
                 type="submit"
                 disabled={
                   pattern.test(phone) && phone.length === 10 ? false : true
@@ -372,7 +372,7 @@ function Finance() {
             </div>
             <div className="flex justify-center mt-3">
               <button
-                className="bg-purple-900 text-white rounded py-2.5 px-5"
+                className="bg-[#1D3A8A] text-white rounded py-2.5 px-5"
                 type="submit"
                 onClick={calculateEMI}
               >
