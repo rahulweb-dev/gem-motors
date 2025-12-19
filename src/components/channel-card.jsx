@@ -13,9 +13,11 @@ export function ChannelCard({ image, title, url }) {
           />
         </div>
         {/* Overlay */}
-        <div className="absolute inset-0 bg-black/40"></div>
-
-        {/* Text Content */}
+        <Link to={url}>
+          {" "}
+          <div className="absolute inset-0 bg-black/40"></div>
+        </Link>
+        {/* Text Content */}{" "}
         <div className="absolute bottom-0 p-4">
           <h2 className="text-xl font-semibold text-white">{title}</h2>
           <Link

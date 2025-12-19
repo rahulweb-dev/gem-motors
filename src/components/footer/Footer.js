@@ -48,11 +48,11 @@ function Footer() {
   return (
     <>
       {/* <div className="bg-gray-900 py-12"> */}
-      <div className="bg-gradient-to-r from-blue-900 to-blue-900 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 container px-5 md:px-0 mx-auto text-gray-200">
+      <div className="bg-gradient-to-r from-[#cccccc] to-[#cccccc] py-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 container px-5 md:px-0 mx-auto text-black">
           <div className="col-span-1">
             <img
-              src={require("../../assets/white-logo.png")}
+              src={require("../../assets/logo.png")}
               className="h-20"
               alt="logo"
             />
@@ -61,13 +61,25 @@ function Footer() {
               Opp: KIMS Hospital, 64, Gachibowli - Miyapur Rd, Madhapur,
               Kondapur, Telangana 500084, India
             </p>
-            <a
-              href="tel:9272506060"
-              className="flex items-center mt-3 hover:text-red-600"
-            >
-              <FaPhoneAlt className="mr-2" />
-              92725 06060
-            </a>
+            <div className="mt-3 space-y-2">
+              {/* Arena */}
+              <a
+                href="tel:9912345866"
+                className="flex items-center hover:text-red-600"
+              >
+                <FaPhoneAlt className="mr-2" />
+                <span className="font-medium">Arena:</span>&nbsp;9912345866
+              </a>
+
+              {/* Nexa */}
+              <a
+                href="tel:9912345830"
+                className="flex items-center hover:text-red-600"
+              >
+                <FaPhoneAlt className="mr-2" />
+                <span className="font-medium">Nexa:</span>&nbsp;9912345830
+              </a>
+            </div>
             <a
               href="mailto:gemmaruti.com@gmail.com"
               className="flex items-center mt-3 hover:text-red-600"
@@ -82,7 +94,7 @@ function Footer() {
             <div className="mt-7 space-y-3">
               {footer.usefulLinks.map((item, index) => (
                 <div
-                  className="flex border-b pb-2 border-gray-700 items-center hover:text-red-500 duration-200"
+                  className="flex  pb-2 border-gray-700 items-center hover:text-red-500 duration-200"
                   key={index}
                 >
                   <IoIosArrowBack className="rotate-180" />
@@ -97,7 +109,7 @@ function Footer() {
             <div className="mt-7 space-y-3">
               {footer.services.map((item, index) => (
                 <div
-                  className="flex border-b pb-2 border-gray-700 items-center hover:text-red-500 duration-200"
+                  className="flex  pb-2 border-gray-700 items-center hover:text-red-500 duration-200"
                   key={index}
                 >
                   <IoIosArrowBack className="rotate-180" />

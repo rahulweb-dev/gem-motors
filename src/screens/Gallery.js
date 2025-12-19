@@ -2,13 +2,39 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/navbar/Header";
 import Footer from "../components/footer/Footer";
+import awardSvg1 from "../assets/awards/1.svg";
+import awardSvg2 from "../assets/awards/2.svg";
+import awardSvg3 from "../assets/awards/3.svg";
+import awardSvg4 from "../assets/awards/4.svg";
+import awardSvg5 from "../assets/awards/5.svg";
+import awardSvg6 from "../assets/awards/6.svg";
 
+import awardSvg8 from "../assets/awards/8.svg";
+import awardSvg9 from "../assets/awards/9.svg";
+import awardSvg10 from "../assets/awards/10.svg";
+import awardSvg11 from "../assets/awards/11.svg";
+import awardSvg12 from "../assets/awards/12.svg";
+import awardSvg13 from "../assets/awards/13.svg";
+import awardSvg14 from "../assets/awards/14.svg";
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
 function Gallery() {
   const awards = [
+    awardSvg1,
+  awardSvg2,
+  awardSvg3,
+  awardSvg4,
+  awardSvg5,
+  awardSvg6,
+  awardSvg8,
+  awardSvg9,
+  awardSvg10,
+  awardSvg11,
+  awardSvg12,
+  awardSvg13,
+  awardSvg14,
     require("../assets/awards/1.jpeg"),
     require("../assets/awards/2.jpeg"),
     require("../assets/awards/3.jpeg"),

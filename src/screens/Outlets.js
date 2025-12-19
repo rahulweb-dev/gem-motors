@@ -13,43 +13,287 @@ const filterOptions = [
   { key: "truevalue", label: "True Value" },
   { key: "commercial", label: "Commercial" },
   { key: "suzuki", label: "Suzuki" },
+  { key: "drivingschool", label: "Driving School" },
+
 ];
 
 // ---------------- OUTLETS DATA (CLEAN TAGS) ----------------
-const outlets = [
-  // ARENA
-  { name: "Arena Sales - Kondapur", address: "KONDAPUR MAIN ROAD", phone: 9912341452, tag: "arena" },
-  { name: "Arena Sales - Manikonda", address: "SRV NO 135/A, Manikonda", phone: 9912340941, tag: "arena" },
-  { name: "Arena Sales - Monibad", address: "CHILKUR ROAD, MOINABAD", phone: 9912345868, tag: "arena" },
-  { name: "Arena Sales - Vikarabad", address: "NH -4 HYDERABAD - 501101", phone: 9912341674, tag: "arena" },
-  { name: "Arena Sales - Chevella", address: "CHEVELLA TS 501503", phone: 9912341528, tag: "arena" },
-  { name: "Arena Sales - Shabad", address: "SHABAD TS 509217", phone: 7997994919, tag: "arena" },
-  { name: "Arena & Nexa Sales - Kothapet", address: "ASMANGADH ROAD, MALAKPET", phone: 9912345828, tag: "arena" },
+export const outlets = [
+  // ------------------------------------------
+  // ⭐ ARENA SALES + SERVICE
+  // ------------------------------------------
 
-  // NEXA
-  { name: "Nexa Sales - Malakpet", address: "ASMANGADH ROAD, MALAKPET HYD", phone: 9912345830, tag: "nexa" },
+  {
+    name: "Arena Sales – Kondapur",
+    address:
+      "Survey No 64, Opp KIMS Hospital, Gachibowli–Miyapur Road, Kondapur, Hyderabad 500084",
+    phone: "9912341452",
+    tag: "arena",
+    map: "https://www.google.com/maps/place/17%C2%B027'55.1%22N+78%C2%B022'01.4%22E"
+  },
 
-  // TRUE VALUE
-  { name: "True Value - Hydernagar", address: "HYDERNAGAR, KUKATPALLY", phone: 9912341526, tag: "truevalue" },
-  { name: "True Value - Madhapur", address: "MADHAPUR, HYDERABAD", phone: 9912345869, tag: "truevalue" },
+  {
+    name: "Arena Sales/Service – Chevella",
+    address:
+      "Survey No. 17/A, Opp Indian Oil Petrol Pump, Chevella, Telangana 501503",
+    phone: "9912341528",
+    tag: "arena",
+    map: "https://www.google.com/maps/place/Maruti+Suzuki+ARENA+(Gem+Motors,+Chevella)"
+  },
 
-  // COMMERCIAL
-  { name: "Commercial MDS - Suncity", address: "BANDLAGUDA MAIN ROAD", phone: 9912222582, tag: "commercial" },
+  {
+    name: "Arena Sales – Vikarabad (Yennapally Road)",
+    address:
+      "Yennapally, SH-4 Hyderabad Vikarabad Road, Vikarabad, Telangana 501101",
+    phone: "9912341674",
+    tag: "arena",
+    map: "https://maps.app.goo.gl/JdJtVm92vSMRqfN86"
+  },
 
-  // SUZUKI CAR SHOWROOMS
-  { name: "Suzuki Sales - Kondapur", address: "KIMS ROAD, KONDAPUR", phone: 7997994901, tag: "suzuki" },
-  { name: "Suzuki Sales - Madinaguda", address: "MADEENAGUDA HYDERABAD", phone: 9912342658, tag: "suzuki" },
-  { name: "Suzuki Sales - Erragadda", address: "ERRAGADDA HYDERABAD", phone: 9133392315, tag: "suzuki" },
-  { name: "Suzuki Sales - Somajiguda", address: "RAJ BHAVAN ROAD, SOMAJIGUDA", phone: 9133392314, tag: "suzuki" },
-  { name: "Suzuki Sales & Service - Krishna Nagar", address: "KRISHNA NAGAR, YOUSUFGUDA", phone: 9133392309, tag: "suzuki" },
-  { name: "Suzuki Sales - Vikarabad", address: "SHIVAREDDY PET, VIKARABAD", phone: "9281092462", tag: "suzuki" },
+  {
+    name: "Arena Sales/Service – Moinabad (Aziznagar)",
+    address: "Himayat Sagar Road, Aziznagar, Hyderabad 500075",
+    phone: "9912345868",
+    tag: "arena",
+    map: "https://maps.app.goo.gl/a6iYZD7qbdGDnYbJ6"
+  },
 
-  // SUZUKI BIKE SERVICE
-  { name: "Suzuki Bikes Service - Vikarabad", address: "KONDAPUR SIGNAL", phone: "7997994868", tag: "suzuki" },
-  { name: "Suzuki Bikes Service - Somajiguda", address: "SOMAJIGUDA HYDERABAD", phone: "9133392309", tag: "suzuki" },
-  { name: "Suzuki Bikes Service - Erragadda", address: "ERRAGADDA HYDERABAD", phone: "9133392301", tag: "suzuki" },
-  { name: "Suzuki Bikes Service - Madinaguda", address: "MADEENAGUDA HYDERABAD", phone: "991239892", tag: "suzuki" },
+  {
+    name: "Arena Sales/Service – Shabad",
+    address: "Survey No. 467/1, Shabad, Telangana 509217",
+    phone: "7997994919",
+    tag: "arena",
+    map: "https://www.google.com/maps/place/17%C2%B009'26.0%22N+78%C2%B007'59.7%22E"
+  },
+
+  {
+    name: "Arena Service – Raghavendra Colony, Kondapur",
+    address:
+      "Plot No. 506-B, Raghavendra Society, Raja Rajeshwara Nagar, Kondapur, Hyderabad 500084",
+    phone: "9912341526",
+    tag: "arena",
+    map: "https://maps.app.goo.gl/x6vNW8XcJ2T2bL2Q9"
+  },
+
+  {
+    name: "Arena Service – Hydernagar",
+    address:
+      "Survey No. 165, 2-11-172, Hydernagar, Kukatpally, Hyderabad 500085",
+    phone: "9912345869",
+    tag: "arena",
+    map: "https://maps.app.goo.gl/m41ePpn8cE8FutEy5"
+  },
+
+  {
+    name: "Arena Service – Manikonda",
+    address:
+      "Survey No. 135/A, Shaikpet Main Road, Manikonda, Rajendranagar Mandal, Hyderabad 500089",
+    phone: "9912340941",
+    tag: "arena",
+    map: "https://share.google/ukHSnQaCyV12TTm3D"
+  },
+
+  // ------------------------------------------
+  // ⭐ ARENA TRUE VALUE (TV)
+  // ------------------------------------------
+  {
+    name: "True Value – Madhapur",
+    address: "Mega Hills, Madhapur, Hyderabad 500081",
+    phone: "9912345869",
+    tag: "truevalue",
+    map: "https://maps.app.goo.gl/qi2oaL2dfEdXMh6R7"
+  },
+
+  {
+    name: "True Value – Hydernagar",
+    address:
+      "9, Mumbai Highway Road, Hydernagar, RamNaresh Nagar, Kukatpally, Hyderabad 500085",
+    phone: "9912341526",
+    tag: "truevalue",
+    map: "https://maps.app.goo.gl/94yDJyozPyT65NVT7"
+  },
+
+  // ------------------------------------------
+  // ⭐ NEXA SALES + SERVICE
+  // ------------------------------------------
+  {
+    name: "Nexa Sales – Malakpet",
+    address:
+      "H.No 16-2-741/C/8/2 & 3, Asmangadh Road, Malakpet, Hyderabad 500036",
+    phone: "9912345830",
+    tag: "nexa",
+    map: "https://maps.app.goo.gl/3PikX2yxKMa4jL726"
+  },
+
+  {
+    name: "Nexa Service – Kothapet",
+    address:
+      "GEM Motors, #8-96, Survey No 128/2 & 129, Tyagarajanagar Colony, Opp Omini Hospital, Hyderabad 500035",
+    phone: "9912345828",
+    tag: "nexa",
+    map: "https://maps.app.goo.gl/drNNQ1PLj5dR4aMS7"
+  },
+
+  // ------------------------------------------
+  // ⭐ COMMERCIAL
+  // ------------------------------------------
+  {
+    name: "GEM Commercial – Bandlaguda / Suncity",
+    address:
+      "Plot No. 54 & 59, Survey No. 20/A, Gandhamguda, Peeramcheruvu GP, Rajendranagar Mandal, Hyderabad 500091",
+    phone: "9912222582",
+    tag: "commercial",
+    map: "https://maps.app.goo.gl/TX7L1LgeL6h4H9Qb9"
+  },
+
+  // ------------------------------------------
+  // ⭐ DRIVING SCHOOLS (7 LOCATIONS)
+  // ------------------------------------------
+  {
+    name: "Driving School – Moosapet",
+    address:
+      "Green Hills Road, AGI Colony, Moosapet, Hyderabad 500018",
+    phone: "9912341674",
+    tag: "drivingschool",
+    map: "https://maps.app.goo.gl/p5ozySiMDdDCNFmRA"
+  },
+
+  {
+    name: "Driving School – Suncity",
+    address:
+      "Westend Colony, Peeramcheru, Hyderabad 500091",
+    phone: "9912341528",
+    tag: "drivingschool",
+    map: "https://maps.app.goo.gl/3fqvFsemJmVdbaXj8"
+  },
+
+  {
+    name: "Driving School – Madhapur",
+    address:
+      "100 Feet Road, Chanda Naik Nagar, Madhapur, Hyderabad 500081",
+    phone: "7997994919",
+    tag: "drivingschool",
+    map: "https://maps.app.goo.gl/nukhD2SxqE2TdbAdA"
+  },
+
+  {
+    name: "Driving School – Kondapur",
+    address:
+      "Opp KIMS Hospital, Hanuman Nagar, Shilpa Hills, Kondapur, Hyderabad 500084",
+    phone: "7997994901",
+    tag: "drivingschool",
+    map: "https://maps.app.goo.gl/x6vNW8XcJ2T2bL2Q9"
+  },
+
+  {
+    name: "Driving School – Manikonda",
+    address:
+      "459 Puppalaguda–Manikonda Main Road, Sri Ram Nagar Colony, Manikonda, Hyderabad 500089",
+    phone: "9133392314",
+    tag: "drivingschool",
+    map: "https://maps.app.goo.gl/sw52YDojykJpMTqw5"
+  },
+
+  {
+    name: "Driving School – Hydernagar",
+    address:
+      "Plot No. 2-11, Beside Maisamma Temple, Hydernagar, Kukatpally 500085",
+    phone: "9912341526",
+    tag: "drivingschool",
+    map: "https://maps.app.goo.gl/m41ePpn8cE8FutEy5"
+  },
+
+  {
+    name: "Driving School – Vikarabad",
+    address:
+      "Shivareddy Pet, Vikarabad, Telangana 501101",
+    phone: "9281092462",
+    tag: "drivingschool",
+    map: "https://maps.app.goo.gl/JdJtVm92vSMRqfN86"
+  },
+
+  // ------------------------------------------
+  // ⭐ SUZUKI SALES + BIKE SERVICE
+  // ------------------------------------------
+  {
+    name: "Suzuki Sales – Kondapur",
+    address:
+      "Opp KIMS Hospital, Kondapur, Hyderabad 500084",
+    phone: "7997994901",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Sales – Madinaguda",
+    address:
+      "Madinaguda, Hyderabad",
+    phone: "9912342658",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Sales – Erragadda",
+    address:
+      "Erragadda, Hyderabad",
+    phone: "9133392315",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Sales – Somajiguda",
+    address:
+      "Raj Bhavan Road, Somajiguda, Hyderabad",
+    phone: "9133392314",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Sales & Service – Krishna Nagar",
+    address:
+      "Krishna Nagar, Yousufguda, Hyderabad",
+    phone: "9133392309",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Sales – Vikarabad",
+    address:
+      "Shivareddy Pet, Vikarabad",
+    phone: "9281092462",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Bike Service – Somajiguda",
+    address: "Somajiguda, Hyderabad",
+    phone: "9133392309",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Bike Service – Erragadda",
+    address: "Erragadda, Hyderabad",
+    phone: "9133392301",
+    tag: "suzuki",
+    map: ""
+  },
+
+  {
+    name: "Suzuki Bike Service – Madinaguda",
+    address: "Madinaguda, Hyderabad",
+    phone: "991239892",
+    tag: "suzuki",
+    map: ""
+  }
 ];
+
 
 // ---------------- COMPONENT ----------------
 function Outlets() {

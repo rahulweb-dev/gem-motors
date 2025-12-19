@@ -11,3 +11,29 @@
   scroll-behavior: smooth;
   font-family: "Poppins", sans-serif;
 }
+/* ===== TESTIMONIAL SLIDER EFFECT ===== */
+
+.testimonial-swiper .swiper-slide {
+  transition: all 0.5s ease;
+  opacity: 0.25;
+  transform: scale(0.9);
+  filter: blur(1px);
+}
+
+/* LEFT & RIGHT slides */
+.testimonial-swiper .swiper-slide-prev,
+.testimonial-swiper .swiper-slide-next {
+  opacity: 0.4;
+  transform: scale(0.92);
+  filter: blur(0.5px);
+}
+
+/* CENTER ACTIVE slide */
+.testimonial-swiper .swiper-slide-active {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  z-index: 10;
+}
+
+

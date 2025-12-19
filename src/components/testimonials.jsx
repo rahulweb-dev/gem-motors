@@ -1,146 +1,173 @@
-import { BiUser } from "react-icons/bi";
-import { FaQuoteRight, FaStar } from "react-icons/fa6";
+import { useRef, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay, Navigation } from "swiper/modules";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { BiUser } from "react-icons/bi";
+import { FaQuoteLeft, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
-// Swiper styles
 import "swiper/css";
-import "swiper/css/pagination";
 import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-const reviews = [
+/* ================= DATA ================= */
+
+const testimonials = [
   {
-    name: "Neha Kumar",
+    name: "Chetan Poojary",
+    channel: "Arena",
     review:
-      "Excellent service and wonderful experience! Highly recommend to everyone. The attention to detail was extraordinary and beyond expectations.",
-    rating: 5,
+      "Great buying experience. Also, they under promised and over delivered on delivery, discount and other commitments. Mr. Veerendra was my sales contact and provided excellent service.",
   },
   {
-    name: "Sandeep Roy",
+    name: "Ramya",
+    channel: "NEXA",
     review:
-      "Great product! This exceeded my expectations. The team was incredibly helpful and friendly. I'll definitely be back for more.",
-    rating: 5,
+      "Overall experience is excellent. The executives were friendly and easy to connect throughout the entire purchase process.",
   },
   {
-    name: "Aditi Sharma",
+    name: "Chetan Poojary",
+    channel: "Arena",
     review:
-      "Fantastic experience! The product is of high quality, and the customer support was exceptional. Would love to recommend this to others.",
-    rating: 4,
+      "Highly recommended if you are planning for a Maruti Suzuki car.",
   },
   {
-    name: "Rohit Mehta",
+    name: "Ramya",
+    channel: "NEXA",
     review:
-      "Smooth and professional service. The staff was supportive and guided me throughout the process. Loved the experience!",
-    rating: 4,
+      "Smooth process, transparent pricing and great support.",
   },
 ];
 
-const TestimonialCard = ({ name, review, rating }) => {
-  return (
-    <div className="border border-gray-200 shadow-md hover:shadow-xl transition-all duration-300 p-6 rounded-xl bg-white space-y-3">
-      <div className="flex items-center justify-end">
-        <FaQuoteRight className="text-red-600 opacity-80" size={28} />
-      </div>
-
-      <div>
-        {Array.from({ length: rating }).map((_, index) => (
-          <FaStar key={index} className="text-yellow-400 inline-block" />
-        ))}
-      </div>
-
-      <p className="line-clamp-5 text-sm text-gray-600 leading-relaxed">
-        {review}
-      </p>
-
-      <div className="flex items-center gap-3 pt-2">
-        <div className="bg-gray-100 rounded-full p-2">
-          <BiUser size={26} className="text-gray-700" />
-        </div>
-        <p className="font-semibold text-gray-900">{name}</p>
-      </div>
-    </div>
-  );
-};
+/* ================= COMPONENT ================= */
 
 export const Testimonials = () => {
+  const swiperRef = useRef(null);
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
+
+  /* 🔑 IMPORTANT: bind navigation AFTER render */
+  useEffect(() => {
+    if (
+      swiperRef.current &&
+      prevRef.current &&
+      nextRef.current
+    ) {
+      swiperRef.current.params.navigation.prevEl = prevRef.current;
+      swiperRef.current.params.navigation.nextEl = nextRef.current;
+
+      swiperRef.current.navigation.destroy();
+      swiperRef.current.navigation.init();
+      swiperRef.current.navigation.update();
+    }
+  }, []);
+
   return (
-    <div className=" px-3">
-      <h3 className="xl:text-3xl md:text-xl text-lg font-medium text-center ">
-        Happy Customers
-      </h3>
+    <section
+      className="relative py-16 sm:py-20 lg:py-28 bg-cover bg-center"
+      style={{
+        backgroundImage:
+          "url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80')",
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/80"></div>
 
-      <div className="bg-red-600 h-1 rounded-full w-20 mx-auto my-2"></div>
+      <div className="relative z-10 px-4 sm:px-6 max-w-7xl mx-auto">
+        {/* Title */}
+        <h3 className="text-2xl sm:text-3xl lg:text-4xl text-white text-center font-semibold">
+          Testimonials
+        </h3>
+        <div className="bg-red-600 h-1 w-36 mx-auto mt-3 rounded-full"></div>
 
-      <div className="mt-10 relative">
-        {/* Custom Buttons */}
-        {/* <div className="absolute -top-14 right-5 flex items-center gap-4 z-20">
-          
-          <button
-            className="
-      custom-prev 
-      px-5 py-2 
-      rounded-full 
-      text-sm font-semibold 
-      bg-gradient-to-r from-gray-100 to-gray-200 
-      hover:from-gray-200 hover:to-gray-300
-      shadow-md 
-      hover:shadow-lg 
-      transition-all 
-      duration-300 
-      text-gray-700
-      border border-gray-300
-      hover:scale-105
-    "
-          >
-            ⬅️ Prev
-          </button>
-
-        
-          <button
-            className="
-      custom-next 
-      px-5 py-2 
-      rounded-full 
-      text-sm font-semibold 
-      bg-gradient-to-r from-red-500 to-red-600 
-      hover:from-red-600 hover:to-red-700
-      text-white 
-      shadow-md 
-      hover:shadow-xl 
-      transition-all 
-      duration-300 
-      border border-red-700/30
-      hover:scale-105
-    "
-          >
-            Next ➡️
-          </button>
-        </div> */}
-
+        {/* SLIDER */}
         <Swiper
-          modules={[Pagination, Autoplay, Navigation]}
-          autoplay={{ delay: 2500, disableOnInteraction: false }}
-          loop={true}
-          navigation={{
-            prevEl: ".custom-prev",
-            nextEl: ".custom-next",
+          modules={[Autoplay, Pagination, Navigation]}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
           }}
+          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          loop
+          centeredSlides
+          spaceBetween={40}
           pagination={{ clickable: true }}
-          spaceBetween={20}
+          // navigation={true}
           breakpoints={{
-            320: { slidesPerView: 1 },
-            640: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
+            320: { slidesPerView: 1, centeredSlides: false },
+            768: { slidesPerView: 1.15, centeredSlides: true },
+            1024: { slidesPerView: 1.4 },
+            1280: { slidesPerView: 1.6 },
           }}
-          className="pb-10"
+          className="mt-10 sm:mt-14"
         >
-          {reviews.map((item, index) => (
+          {testimonials.map((item, index) => (
             <SwiperSlide key={index}>
-              <TestimonialCard {...item} />
+              {({ isActive }) => (
+                <div
+                  className={`transition-all duration-500 ${
+                    isActive
+                      ? "opacity-100 scale-100"
+                      : "opacity-40 scale-90"
+                  }`}
+                >
+                  <TestimonialCard {...item} />
+                </div>
+              )}
             </SwiperSlide>
           ))}
         </Swiper>
+
+        {/* NAV BUTTONS */}
+        <button
+          ref={prevRef}
+          className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2
+          z-30 w-12 h-12 rounded-full bg-white/20 hover:bg-white/40
+          items-center justify-center text-white transition"
+        >
+          <FaChevronLeft size={18} />
+        </button>
+
+        <button
+          ref={nextRef}
+          className="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2
+          z-30 w-12 h-12 rounded-full bg-white/20 hover:bg-white/40
+          items-center justify-center text-white transition"
+        >
+          <FaChevronRight size={18} />
+        </button>
+      </div>
+    </section>
+  );
+};
+
+/* ================= CARD ================= */
+
+const TestimonialCard = ({ name, channel, review }) => {
+  return (
+    <div className="relative max-w-6xl mx-auto px-2 sm:px-4">
+      <div className="relative bg-[#234E86] text-white px-6 sm:px-8 py-6 sm:py-8 rounded-sm">
+        <FaQuoteLeft className="text-3xl sm:text-4xl opacity-90 mb-4" />
+        <p className="text-sm sm:text-base leading-relaxed font-light">
+          {review}
+        </p>
+
+        {/* Bubble Arrow */}
+        <div
+          className="absolute -bottom-4 left-10 w-0 h-0
+          border-l-[16px] border-l-transparent
+          border-r-[16px] border-r-transparent
+          border-t-[16px] border-t-[#234E86]"
+        />
+      </div>
+
+      {/* User */}
+      <div className="flex items-center gap-4 mt-6 ml-6">
+        <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center border-4 border-[#234E86]">
+          <BiUser size={26} className="text-black" />
+        </div>
+
+        <div>
+          <p className="text-white font-semibold">{name}</p>
+          <p className="text-gray-300 text-sm">{channel}</p>
+        </div>
       </div>
     </div>
   );

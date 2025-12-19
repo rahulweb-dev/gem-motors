@@ -7,7 +7,7 @@ function Channels() {
       <h3 className="xl:text-3xl md:text-xl text-lg text-center font-medium">
         Explore our channels
       </h3>
-      <div className="bg-red-600 h-1 rounded-full w-20 mx-auto my-2"></div>
+      <div className="bg-red-600 h-1  rounded-full w-[180px] md:w-[200px] lg:w-[300px] mx-auto my-2"></div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 mt-10 lg:grid-cols-4 gap-8">
         <ChannelCard

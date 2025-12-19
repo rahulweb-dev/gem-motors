@@ -8,6 +8,9 @@ import { Autoplay, Navigation } from "swiper/modules";
 function Banner() {
   const sliders = [
     {
+      img: require("../../assets/banners-2/Web-Banners-Home-page-4.webp"),
+    },
+    {
       img: require("../../assets/banners-2/Web-Banners-Home-page-1.webp"),
     },
     {
@@ -16,9 +19,7 @@ function Banner() {
     {
       img: require("../../assets/banners-2/Web-Banners-Home-page-3.webp"),
     },
-    {
-      img: require("../../assets/banners-2/Web-Banners-Home-page-4.webp"),
-    },
+    
 
     // ⭐ NEW — INSURANCE BANNER ADDED
     {

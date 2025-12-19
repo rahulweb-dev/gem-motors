@@ -2,246 +2,323 @@ import { useState, useEffect } from "react";
 import Header from "../components/navbar/Header";
 import Footer from "../components/footer/Footer";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Slider from "../components/slider/Slider";
 import EnquiryForm from "../components/form/Enquiry";
 import { models } from "../json";
 import CurrencyFormatter from "../components/CurrencyFormatter";
 import { Helmet } from "react-helmet";
 import { BiDownload } from "react-icons/bi";
-import CarColorSelector from "../components/colorSelector";
+import EmiCalculator from "../components/EmiCalculator";
 
+/* ================= DETAIL PAGE ================= */
 
 const Detail = () => {
   const { id } = useParams();
-  const [car, setCar] = useState(null);
-
   const navigate = useNavigate();
+  const [openEnquiry, setOpenEnquiry] = useState(false);
+  const [car, setCar] = useState(null);
+  const [activeColor, setActiveColor] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
+  const [openEmi, setOpenEmi] = useState(false);
 
   useEffect(() => {
     const selectedCar = models.find((item) => item.id === id);
-    if (selectedCar) {
-      setCar(selectedCar);
-    }
-
-    if (!selectedCar) {
-      navigate("/");
-    }
+    if (!selectedCar) navigate("/");
+    else setCar(selectedCar);
   }, [id, navigate]);
 
+  // ⛔ STOP RENDERING UNTIL car EXISTS
+  if (!car || !car.variants || car.variants.length === 0) return null;
+
+  // ✅ SAFE TO USE NOW
+  const selectedVariant = car.variants[selectedVariantIndex];
+  const currentColor = car.colors?.[activeColor];
   return (
     <>
       <Helmet>
-        <title>{car?.metaTitle}</title>
-        <meta name="title" content={car?.metaTitle} />
-        <meta name="description" content={car?.metaDescription} />
+        <title>{car.metaTitle}</title>
+        <meta name="description" content={car.metaDescription} />
       </Helmet>
+
+      <Header />
+
       <div className="bg-gray-50">
-        <Header />
-        <div className="max-w-screen-xl mx-auto my-10 px-5">
-          <p className="font-medium text-gray-600/90 my-8">
-            <Link to={"/"}>Home</Link> /&nbsp;
-            <span className=" capitalize">{car?.category}</span>&nbsp;/&nbsp;
-            <span className="text-red-600">{car?.name}</span>
+        <div className="max-w-screen-xl mx-auto px-4 py-8">
+          {/* BREADCRUMB */}
+          <p className="text-sm text-gray-600 mb-6">
+            <Link to="/">Home</Link> / {car.category} /{" "}
+            <span className="text-red-600">{car.name}</span>
           </p>
 
-          <div className="flex items-center justify-between">
-            <div className="mb-5 space-y-1">
-              <h2 className="xl:text-4xl font-semibold ">{car?.name}</h2>
-              <p>{car?.tag}</p>
+          {/* ================= HERO SECTION ================= */}
+          <div className="bg-white rounded-xl p-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
+            {/* LEFT – IMAGE & COLORS */}
+            <div>
+              <img
+                src={currentColor?.img}
+                alt={car.name}
+                className="w-full max-h-[320px] object-contain mx-auto"
+              />
+
+              <p className="text-center text-sm mt-2 text-gray-600">
+                {currentColor?.name}
+              </p>
+
+              {/* COLORS */}
+              <div className="flex justify-center gap-3 mt-4">
+                {car.colors.map((c, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveColor(i)}
+                    className={`w-4 h-4 rounded-full border ${
+                      activeColor === i ? "ring-2 ring-black" : ""
+                    }`}
+                    style={{ backgroundColor: c.colorCode }}
+                  />
+                ))}
+              </div>
+
+              {/* VARIANT */}
+              <div className="mt-6 max-w-xs mx-auto">
+                <label className="text-sm font-medium">Select Variant</label>
+
+                <select
+                  className="w-full border mt-1 rounded-md px-3 py-2 text-sm"
+                  value={selectedVariantIndex}
+                  onChange={(e) =>
+                    setSelectedVariantIndex(Number(e.target.value))
+                  }
+                >
+                  {car.variants.map((v, i) => (
+                    <option key={i} value={i}>
+                      {v.variant}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-            {car && car.brochure && (
-              <div className="mb-5 space-y-1">
+
+            {/* RIGHT – PRICE INFO */}
+            <div className="space-y-4">
+              <h2 className="text-xl font-semibold">
+                {car.name} Ex-Showroom Price
+              </h2>
+
+              <p className="text-red-600 text-2xl font-bold">
+                ₹ {CurrencyFormatter.format(car.price)}*
+              </p>
+
+              {/* SPECS */}
+              <div className="flex  border-t pt-4 text-sm">
+                <Spec
+                  label="Engine"
+                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/speed.png"
+                  value={car.engine?.[0]?.value}
+                />
+                <Spec
+                  label="Mileage"
+                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/fuel.png"
+                  value={car.engine?.[1]?.value}
+                />
+                <Spec
+                  label="Power"
+                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/engine.png"
+                  value={car.engine?.[2]?.value}
+                />
+              </div>
+
+              {/* BUTTONS */}
+              <div className="flex gap-3 pt-3">
+                <button
+                  onClick={() => setOpenEmi(true)}
+                  className="border border-black px-4 py-2 rounded-md text-sm"
+                >
+                  EMI Calculator
+                </button>
+
+                <button
+                  onClick={() => setOpenEnquiry(true)}
+                  className="bg-[#DC2627] text-white px-4 py-2 rounded-md text-sm"
+                >
+                  Get On Road Price
+                </button>
+              </div>
+              <p>
+                Our professional and well-trained staff is ready to assist you
+              </p>
+              {car.brochure && (
                 <a
                   href={car.brochure}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 border border-blue-600 text-blue-600 px-5 py-2 hover:bg-blue-600 hover:text-white transition-all duration-150 rounded-full"
+                  className="flex items-center gap-2 border  text-white px-4 py-2 rounded-md text-sm w-40 bg-red-600"
                 >
-                  <BiDownload />
-                  Download Brochure
+                  <BiDownload /> View Brochure
                 </a>
-              </div>
-            )}
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div className="lg:col-span-2 col-span-2 space-y-10">
-              {/* Slider */}
-              {/* <div className="rounded-lg overflow-hidden h-[200px] md:h-[500px]">
-                <Slider sliders={car?.banners} />
-              </div> */}
-              <div>
-                <CarColorSelector colors={car?.colors} />
-
-              </div>
-
-              <div className="space-y-4">
-                {/* Dimensions and capacity */}
-                <div className="border border-gray-200 bg-white p-8 rounded-lg">
-                  <h2 className="text-xl font-medium">Dimensions & Capacity</h2>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2">
-                    <table className="w-full mt-5">
-                      <tbody>
-                        {car?.dimensions?.slice(0, 3).map((item, index) => (
-                          <tr key={index}>
-                            <td className="px-0 md:px-5 py-2.5">
-                              {item?.title}
-                            </td>
-                            <td className="px-0 md:px-5 py-2.5 text-gray-900/80">
-                              {item?.value}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-
-                    <table className="w-full mt-5">
-                      <tbody>
-                        {car?.dimensions?.slice(3, 6).map((item, index) => (
-                          <tr key={index}>
-                            <td className="px-0 md:px-5 py-2.5">
-                              {item?.title}
-                            </td>
-                            <td className="px-0 md:px-5 py-2.5 text-gray-900/80">
-                              {item?.value}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                {/* Engine & Transmission */}
-                <div className="border border-gray-200 bg-white p-8 rounded-lg">
-                  <h2 className="text-xl font-medium">Engine & Tranmission</h2>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2">
-                    <table className="w-full mt-5">
-                      <tbody>
-                        {car?.engine?.slice(0, 3).map((item, index) => (
-                          <tr key={index}>
-                            <td className="px-0 md:px-5 py-2.5">
-                              {item?.title}
-                            </td>
-                            <td className="px-0 md:px-5 py-2.5 text-gray-900/80">
-                              {item?.value}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-
-                    <table className="w-full mt-5">
-                      <tbody>
-                        {car?.engine?.slice(3, 6).map((item, index) => (
-                          <tr key={index}>
-                            <td className="px-0 md:px-5 py-2.5">
-                              {item?.title}
-                            </td>
-                            <td className="px-0 md:px-5 py-2.5 text-gray-900/80">
-                              {item?.value}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                {/* Weight & Brakes */}
-                <div className="border border-gray-200 bg-white p-8 rounded-lg">
-                  <h2 className="text-xl font-medium">Weight & Brakes</h2>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2">
-                    <table className="w-full mt-5">
-                      <tbody>
-                        {car?.weight?.slice(0, 2).map((item, index) => (
-                          <tr key={index}>
-                            <td className="px-0 md:px-5 py-2.5">
-                              {item?.title}
-                            </td>
-                            <td className="px-0 md:px-5 py-2.5 text-gray-900/80">
-                              {item?.value}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-
-                    <table className="w-full mt-5">
-                      <tbody>
-                        {car?.weight?.slice(2, 4).map((item, index) => (
-                          <tr key={index}>
-                            <td className="px-0 md:px-5 py-2.5">
-                              {item?.title}
-                            </td>
-                            <td className="px-0 md:px-5 py-2.5 text-gray-900/80">
-                              {item?.value}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* price and enquiry form */}
-            <div className="col-span-1 space-y-5">
-              <div className="border border-gray-200 bg-white p-8 rounded-lg">
-                <p className="text-gray-900/90 mb-2">
-                  Our Price <small>starts at</small>
-                </p>
-                <h1 className="font-semibold text-3xl mb-5">
-                  {isNaN(car?.price) || car?.price === null
-                    ? "Coming Soon"
-                    : CurrencyFormatter.format(car?.price)}
-                  <span className="text-red-600">*</span>
-                </h1>
-                <a
-                  href="#form"
-                  className="bg-red-600 shadow text-white flex items-center justify-center font-medium w-full rounded-lg py-3"
-                >
-                  Buy
-                </a>
-              </div>
-
-              <div className="border border-gray-200 bg-white p-8 rounded-lg">
-                <EnquiryForm />
-              </div>
-
-              {car?.variants.length > 0 && (
-                <div className="border border-gray-200 bg-white p-8 rounded-lg">
-                  <h2 className="text-xl font-medium">Variants & Prices</h2>
-
-                  <table className="w-full mt-5">
-                    <tbody>
-                      {car?.variants.map((item, index) => (
-                        <tr key={index}>
-                          <td className="px-0 md:px-5 py-2.5">
-                            {item?.variant}
-                          </td>
-                          <td className="px-0 md:px-5 py-2.5 text-gray-900/80">
-                            {isNaN(item?.price) || item?.price === null
-                              ? "Coming Soon"
-                              : CurrencyFormatter.format(item?.price)}
-                            <span className="text-red-600">*</span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
               )}
             </div>
           </div>
+
+          {/* ================= KEY SPECIFICATIONS ================= */}
+          <div className="mt-12">
+            <h3 className="text-xl font-semibold mb-4">
+              {selectedVariant.variant} Key Specifications
+            </h3>
+
+            <div className="bg-white  grid grid-cols-2 md:grid-cols-3 p-6">
+              <Spec2
+                label="Price"
+                icon="https://www.varunmaruti.com/assets/maintemp/images/products/price-tag.png"
+                value={`${CurrencyFormatter.format(
+                  selectedVariant.price
+                )} Lakhs onwards`}
+              />
+              <Spec2
+                label="Mileage"
+                value={selectedVariant.mileage}
+                icon="https://www.varunmaruti.com/assets/maintemp/images/products/mileage.png"
+              />
+              <Spec2
+                label="Seating Capacity"
+                value={selectedVariant.seating}
+                icon="https://www.varunmaruti.com/assets/maintemp/images/products/seat.png"
+              />
+              <Spec2
+                label="Engine"
+                value={selectedVariant.engine}
+                icon="https://www.varunmaruti.com/assets/maintemp/images/products/engine-o.png"
+              />
+              <Spec2
+                label="Fuel Type"
+                value={selectedVariant.fuelType}
+                icon="https://www.varunmaruti.com/assets/maintemp/images/products/fueltype.png"
+              />
+              <Spec2
+                label="Transmission"
+                value={selectedVariant.transmission}
+                icon="https://www.varunmaruti.com/assets/maintemp/images/products/gearbox.png"
+              />
+            </div>
+          </div>
         </div>
-        <Footer />
+
+        <div className="bg-gradient-to-br from-red-900 via-red-800 to-gray-900 py-16 mt-16">
+          <div className="max-w-4xl mx-auto px-4">
+            <h2 className="text-white text-2xl font-semibold mb-8 text-center">
+              {car.name} Price
+            </h2>
+
+            {(showAll ? car.variants : car.variants.slice(0, 3)).map((v, i) => (
+              <div
+                key={i}
+                className="bg-gray-100 rounded-lg shadow-md mb-6 overflow-hidden"
+              >
+                {/* TOP FEATURE STRIP */}
+                <div className="bg-gray-200 px-6 py-4 border-l-4 border-teal-500">
+                  <h3 className="font-semibold text-gray-800">{v.variant}</h3>
+
+                  {v.features && (
+                    <p className="text-sm text-gray-600 mt-1 line-clamp-2">
+                      {v.features}
+                    </p>
+                  )}
+                </div>
+
+                {/* TABLE HEADER */}
+                <div className="grid grid-cols-2 px-6 py-3 text-sm text-gray-500 border-b">
+                  <span>Versions</span>
+                  <span className="text-right">Avg Ex. Showroom Price</span>
+                </div>
+
+                {/* VERSION ROW */}
+                <div className="grid grid-cols-2 px-6 py-4 items-center">
+                  <div>
+                    <p className="font-semibold text-gray-800">{v.variant}</p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      {v.engine}, {v.transmission}
+                    </p>
+                  </div>
+
+                  <div className="text-right">
+                    <p className="font-semibold text-gray-900">
+                      ₹ {CurrencyFormatter.format(v.price)}
+                    </p>
+                    <button
+                      onClick={() => setOpenEnquiry(true)}
+                      className="text-red-600 text-xs mt-1 hover:underline"
+                    >
+                      Get Offers
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {car.variants.length > 3 && (
+              <div className="text-center mt-6">
+                <button
+                  onClick={() => setShowAll(!showAll)}
+                  className="bg-white text-blue-900 font-semibold px-6 py-2 rounded-md shadow hover:bg-gray-100 transition"
+                >
+                  {showAll ? "View Less" : "View More"}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
+      {openEnquiry && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+          <EnquiryForm
+            modelName={`${car.name} - ${selectedVariant.variant}`}
+            onClose={() => setOpenEnquiry(false)}
+          />
+        </div>
+      )}
+      {openEmi && (
+        <EmiCalculator
+          price={selectedVariant.price}
+          onClose={() => setOpenEmi(false)}
+        />
+      )}
+
+      <Footer />
     </>
   );
 };
+
+/* ================= COMPONENTS ================= */
+
+const Spec = ({ label, value, icon }) => (
+  <div
+    className=" items-center  bg-white
+    px-5 py-4  
+      transition"
+  >
+    <div className="flex items-center space-x-3">
+      {/* Icon */}
+      <img src={icon} alt={label} className="w-8 h-12 object-contain" />
+      <p className="text-lg text-gray-500 font-medium">{label}</p>
+    </div>
+    {/* Text */}
+    <p className="text-base font-semibold text-gray-900">{value}</p>
+  </div>
+);
+
+const Spec2 = ({ label, value, icon }) => (
+  <div
+    className=" items-center  bg-white
+    px-5 py-4  border
+      transition"
+  >
+    <div className="flex items-center space-x-3">
+      {/* Icon */}
+      <img src={icon} alt={label} className="w-8 h-12 object-contain" />
+      <p className="text-lg text-gray-500 font-medium">{label}</p>
+    </div>
+    {/* Text */}
+    <p className="text-base font-semibold text-gray-900">{value}</p>
+  </div>
+);
 
 export default Detail;

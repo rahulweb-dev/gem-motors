@@ -16,14 +16,17 @@ const CarCard = ({
 }) => {
   return (
     <div className="rounded-lg overflow-hidden border group border-gray-200/70 ">
-      <div className="bg-slate-100/80 overflow-hidden">
-        <img
-          src={banner}
-          className="w-full object-cover duration-150 group-hover:scale-110 h-[180px]"
-          loading="lazy"
-          alt=""
-        />
-      </div>
+      <Link to={`/vehicles/${id}`}>
+        {" "}
+        <div className="bg-slate-100/80 overflow-hidden">
+          <img
+            src={banner}
+            className="w-full object-cover duration-150 group-hover:scale-110 h-[180px]"
+            loading="lazy"
+            alt=""
+          />
+        </div>
+      </Link>
       <div className="mx-7">
         {/* title */}
         <div className="py-3 space-y-1">
