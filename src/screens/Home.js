@@ -29,6 +29,7 @@ import { useEffect } from "react";
 
 import Achievements from "../components/Achievements";
 import Channels from "../components/Channels";
+import ProductOfMonth from "../components/ProductOfMonth";
 const Home = () => {
   const [showAllAwards, setShowAllAwards] = useState(false);
   const prevRef = useRef(null);
@@ -107,91 +108,98 @@ const Home = () => {
         <Banner />
       </div>
 
-      <div className="max-w-screen-xl space-y-24 mx-auto px-5 ">
-        <Channels />
+      <div className="space-y-24 mx-auto px-5 ">
+        <div className="max-w-7xl mx-auto">
+          <Channels />
+        </div>
         {/* our services  */}
-        <OurServices />
-        {/* ACHIEVEMENTS */}
-        <div className="my-10 relative group">
-          <h3 className="xl:text-3xl md:text-xl text-lg font-medium text-center">
-            Awards
-          </h3>
-          <div className="bg-red-600 h-1 lg:w-[100px] rounded-full w-20 mx-auto my-1"></div>
+        <div className="max-w-7xl mx-auto">
+          <OurServices />
+        </div>
+        <div className="mt-28  w-full">
+          <Testimonials />
+        </div>
+        <div className="max-w-7xl mx-auto">
+          {/* ACHIEVEMENTS */}
+          <div className="my-10 relative group">
+            <h3 className="xl:text-3xl md:text-xl text-lg font-medium text-center">
+              Awards
+            </h3>
+            <div className="bg-red-600 h-1 lg:w-[100px] rounded-full w-20 mx-auto my-1"></div>
 
-          <Swiper
-            modules={[Navigation, Autoplay]}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            // navigation={true}
-            autoplay={{ delay: 2500, disableOnInteraction: false }}
-            loop={true}
-            spaceBetween={30}
-            breakpoints={{
-              320: { slidesPerView: 1 },
-              640: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 },
-              1280: { slidesPerView: 4 },
-            }}
-            className="my-10"
-          >
-            {(showAllAwards ? awards : awards.slice(0, 8)).map(
-              (award, index) => (
-                <SwiperSlide key={index}>
-                  <div className="bg-[#F6F6F6]  rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 p-6 text-center h-full">
-                    <img
-                      src={award.img}
-                      alt={award.title}
-                      className="h-[220px] w-full object-contain mx-auto"
-                    />
-                    <div className="flex justify-center mt-4 mb-2">
-                      <div className="w-12 h-[2px] bg-black"></div>
+            <Swiper
+              modules={[Navigation, Autoplay]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              // navigation={true}
+              autoplay={{ delay: 2500, disableOnInteraction: false }}
+              loop={true}
+              spaceBetween={30}
+              breakpoints={{
+                320: { slidesPerView: 1 },
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+                1280: { slidesPerView: 4 },
+              }}
+              className="my-10"
+            >
+              {(showAllAwards ? awards : awards.slice(0, 8)).map(
+                (award, index) => (
+                  <SwiperSlide key={index}>
+                    <div className="bg-[#F6F6F6]  rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 p-6 text-center h-full">
+                      <img
+                        src={award.img}
+                        alt={award.title}
+                        className="h-[220px] w-full object-contain mx-auto"
+                      />
+                      <div className="flex justify-center mt-4 mb-2">
+                        <div className="w-12 h-[2px] bg-black"></div>
+                      </div>
+                      <p className="text-lg font-medium text-gray-800 px-2">
+                        {award.title}
+                      </p>
                     </div>
-                    <p className="text-lg font-medium text-gray-800 px-2">
-                      {award.title}
-                    </p>
-                  </div>
-                </SwiperSlide>
-              )
-            )}
-          </Swiper>
-          {/* Navigation Buttons */}
-          {/* CUSTOM NAVIGATION BUTTONS */}
-          <div
-            ref={prevRef}
-            className="
+                  </SwiperSlide>
+                )
+              )}
+            </Swiper>
+            {/* Navigation Buttons */}
+            {/* CUSTOM NAVIGATION BUTTONS */}
+            <div
+              ref={prevRef}
+              className="
     absolute top-1/2 -translate-y-1/2 left-2 z-20
     bg-black/60 hover:bg-black text-white
     p-3 rounded-full cursor-pointer
     opacity-0 group-hover:opacity-100
     transition duration-300
   "
-          >
-            ❮
-          </div>
+            >
+              ❮
+            </div>
 
-          <div
-            ref={nextRef}
-            className="
+            <div
+              ref={nextRef}
+              className="
     absolute top-1/2 -translate-y-1/2 right-2 z-20
     bg-black/60 hover:bg-black text-white
     p-3 rounded-full cursor-pointer
     opacity-0 group-hover:opacity-100
     transition duration-300
   "
-          >
-            ❯
+            >
+              ❯
+            </div>
           </div>
         </div>
-
-        <Achievements />
-      </div>
-      {/* our services end */}
-      <div className="mt-28 ">
-        <Testimonials />
+        <ProductOfMonth />
+        <div className="max-w-7xl mx-auto">
+          <Achievements />
+        </div>
       </div>
 
-      <Range />
+      {/* <Range /> */}
       <Footer />
     </div>
   );

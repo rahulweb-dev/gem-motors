@@ -26,7 +26,7 @@ export default function Achievements() {
               </h3>
               <div className="flex items-center justify-center gap-2 mt-2">
                 <div className="bg-red-600 h-2 w-2 rounded-full"></div>
-                <span className="text-gray-600 font-serif text-lg">
+                <span className="text-gray-600  text-lg ">
                  Number of Cars Sold
                 </span>
               </div>
@@ -39,7 +39,7 @@ export default function Achievements() {
               </h3>
               <div className="flex items-center justify-center gap-2 mt-2">
                 <div className="bg-red-600 h-2 w-2 rounded-full"></div>
-                <span className="text-gray-600 font-serif text-lg">
+                <span className="text-gray-600  text-lg ">
                   Number of Touch Points
                 </span>
               </div>
@@ -52,7 +52,7 @@ export default function Achievements() {
               </h3>
               <div className="flex items-center justify-center gap-2 mt-2">
                 <div className="bg-red-600 h-2 w-2 rounded-full"></div>
-                <span className="text-gray-600 font-serif text-lg">
+                <span className="text-gray-600  text-lg">
                   Successfully running
                 </span>
               </div>

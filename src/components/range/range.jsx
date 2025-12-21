@@ -44,9 +44,10 @@ const Range = () => {
     >
       {/* HEADING */}
       <div className="container px-4 pt-6 mx-auto text-center text-white uppercase md:pt-20">
-        <h2 className="text-2xl sm:text-4xl md:text-5xl">
+        <h2 className="text-2xl font-bold sm:text-4xl md:text-3xl">
           Product of the month
         </h2>
+          <div className="bg-red-600 h-1 w-[300px] md:w-[370px] mx-auto mt-3 rounded-full"></div>
       </div>
 
       <div className="flex justify-center mt-6">

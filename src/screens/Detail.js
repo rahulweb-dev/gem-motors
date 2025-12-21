@@ -45,14 +45,79 @@ const Detail = () => {
       <div className="bg-gray-50">
         <div className="max-w-screen-xl mx-auto px-4 py-8">
           {/* BREADCRUMB */}
-          <p className="text-sm text-gray-600 mb-6">
+          {/* <p className="text-sm text-gray-600 mb-6">
             <Link to="/">Home</Link> / {car.category} /{" "}
             <span className="text-red-600">{car.name}</span>
-          </p>
+          </p> */}
 
           {/* ================= HERO SECTION ================= */}
-          <div className="bg-white rounded-xl p-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {/* LEFT – IMAGE & COLORS */}
+          <div className=" rounded-xl p-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
+           
+                {/* left – PRICE INFO */}
+            <div className="space-y-5">
+              <h2 className="text-2xl font-semibold">
+                {car.name} Ex-Showroom Price
+              </h2>
+
+              <p className="text-red-600 text-2xl font-bold">
+                ₹ {CurrencyFormatter.format(car.price)}*
+              </p>
+
+              {/* SPECS */}
+              <div className="flex   border-t pt-4 text-sm">
+                <Spec
+                  label="Engine"
+                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/speed.png"
+                  value={car.engine?.[0]?.value}
+                />
+                <Spec
+                  label="Mileage"
+                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/fuel.png"
+                  value={car.engine?.[1]?.value}
+                />
+                <Spec
+                  label="Power"
+                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/engine.png"
+                  value={car.engine?.[2]?.value}
+                />
+              </div>
+
+              {/* BUTTONS */}
+              <div className="flex gap-3 pt-6">
+                <button
+                  onClick={() => setOpenEmi(true)}
+                  className="border border-black px-4 py-2 rounded-md text-sm"
+                >
+                  EMI Calculator
+                </button>
+
+                <button
+                  onClick={() => setOpenEnquiry(true)}
+                  className="bg-[#DC2627] text-white px-4 py-2 rounded-md text-sm"
+                >
+                  Get On Road Price
+                </button>
+              </div>
+              <div className="space-y-10">
+              <p className="">
+                Our professional and well-trained staff is ready to assist you
+              </p>
+              {car.brochure && (
+                <a
+                  href={car.brochure}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 border  text-white px-4 py-2 rounded-md text-sm w-40 bg-red-600"
+                >
+                  <BiDownload /> View Brochure
+                </a>
+
+              )}
+              </div>
+            </div>
+           
+           
+            {/* Right– IMAGE & COLORS */}
             <div>
               <img
                 src={currentColor?.img}
@@ -98,65 +163,7 @@ const Detail = () => {
               </div>
             </div>
 
-            {/* RIGHT – PRICE INFO */}
-            <div className="space-y-4">
-              <h2 className="text-xl font-semibold">
-                {car.name} Ex-Showroom Price
-              </h2>
-
-              <p className="text-red-600 text-2xl font-bold">
-                ₹ {CurrencyFormatter.format(car.price)}*
-              </p>
-
-              {/* SPECS */}
-              <div className="flex  border-t pt-4 text-sm">
-                <Spec
-                  label="Engine"
-                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/speed.png"
-                  value={car.engine?.[0]?.value}
-                />
-                <Spec
-                  label="Mileage"
-                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/fuel.png"
-                  value={car.engine?.[1]?.value}
-                />
-                <Spec
-                  label="Power"
-                  icon="https://www.varunmaruti.com/assets/maintemp/images/products/engine.png"
-                  value={car.engine?.[2]?.value}
-                />
-              </div>
-
-              {/* BUTTONS */}
-              <div className="flex gap-3 pt-3">
-                <button
-                  onClick={() => setOpenEmi(true)}
-                  className="border border-black px-4 py-2 rounded-md text-sm"
-                >
-                  EMI Calculator
-                </button>
-
-                <button
-                  onClick={() => setOpenEnquiry(true)}
-                  className="bg-[#DC2627] text-white px-4 py-2 rounded-md text-sm"
-                >
-                  Get On Road Price
-                </button>
-              </div>
-              <p>
-                Our professional and well-trained staff is ready to assist you
-              </p>
-              {car.brochure && (
-                <a
-                  href={car.brochure}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 border  text-white px-4 py-2 rounded-md text-sm w-40 bg-red-600"
-                >
-                  <BiDownload /> View Brochure
-                </a>
-              )}
-            </div>
+       
           </div>
 
           {/* ================= KEY SPECIFICATIONS ================= */}
@@ -291,7 +298,7 @@ const Detail = () => {
 
 const Spec = ({ label, value, icon }) => (
   <div
-    className=" items-center  bg-white
+    className=" items-center  
     px-5 py-4  
       transition"
   >

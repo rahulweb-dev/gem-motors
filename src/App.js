@@ -22,6 +22,8 @@ import EVitara from "./screens/e-vitara";
 import { HiMiniWrenchScrewdriver } from "react-icons/hi2";
 import DrivingSchool from "./screens/services/driving-school";
 import PrivacyPolicy from "./screens/services/PrivacyPolicy";
+import BuyCar from "./screens/truevalue/truevaluebuy";
+import SellCar from "./screens/truevalue/sellCar";
 
 function App() {
   const ScrollTop = () => {
@@ -49,7 +51,9 @@ function App() {
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/thank-you" element={<Thankyou />} />
         <Route path="/awards" element={<Awards />} />
-        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/used-cars-sale" element={<BuyCar/>}/>
+        <Route path="/sell-old-cars" element={<SellCar/>}/>
+         <Route path="/gallery" element={<Gallery />} />
          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/outlets" element={<Outlets />} />
         <Route path="/driving-school" element={<DrivingSchool />} />

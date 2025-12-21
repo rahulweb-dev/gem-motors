@@ -1,128 +1,157 @@
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { useRef, useState } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import "swiper/css";
 import "swiper/css/navigation";
+import { useEffect, useRef } from "react";
 
+/* ================= VEHICLE DATA ================= */
 const vehicles = [
   {
-    name: "XL6",
-    image:
-      "https://ik.imagekit.io/hsukyjske/Nivya-automobiles/Victoris/Colors/Eternal_blue_with_bluish_roof-min.png",
+    name: "Victoris",
+    image: require('../assets/thumbnails/victoris.webp'),
+    tagline1: "For the ones who have it all",
+    tagline2: "Presenting",
+    bgColor: "#FFD400",
+    patternColor: "rgba(255,0,0,0.35)",
+    textColor: "text-black",
+    link: "/vehicles/victoris",
   },
   {
-    name: "GRAND VITARA",
-    image:
-      "https://ik.imagekit.io/rahul116/grand-vitara/colors/nexa-blue-min.png",
-  },
-  {
-    name: "JIMNY",
-    image:
-      "https://ik.imagekit.io/rahul116/jimny/colors/kinetic-yellow.png",
+    name: "Grand Vitara",
+    image: require('../assets/thumbnails/brezza.webp'),
+    tagline1: "For those who want more",
+    tagline2: "Presenting",
+    bgColor: "#0F172A",
+    patternColor: "rgba(255,255,255,0.25)",
+    textColor: "text-white",
+    link: "/vehicles/grandvitara",
   },
 ];
 
+/* ================= COMPONENT ================= */
 const ProductOfMonth = () => {
-  const swiperRef = useRef(null);
-  const [realIndex, setRealIndex] = useState(0);
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
+
+  useEffect(() => {
+    AOS.init({
+      duration: 900,
+      easing: "ease-out-cubic",
+      once: true,
+    });
+  }, []);
 
   return (
-    <section className="relative overflow-hidden">
-      {/* ===== TOP DARK BACKGROUND ===== */}
-      <div
-        className="absolute top-0 left-0 w-full h-[65%]"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1542362567-b07e54358753?q=80')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/70" />
-      </div>
+    <Swiper
+      modules={[Navigation, Autoplay]}
+      autoplay={{ delay: 4500, disableOnInteraction: false }}
+      loop
+      navigation={{
+        prevEl: prevRef.current,
+        nextEl: nextRef.current,
+      }}
+      onBeforeInit={(swiper) => {
+        swiper.params.navigation.prevEl = prevRef.current;
+        swiper.params.navigation.nextEl = nextRef.current;
+      }}
+      className="relative"
+    >
+      {vehicles.map((item, index) => (
+        <SwiperSlide key={index}>
+          {/* SLIDE WRAPPER */}
+          <section
+            className="relative overflow-hidden"
+            style={{ backgroundColor: item.bgColor }}
+          >
+            {/* DOT PATTERN */}
+            <div
+              className="absolute right-0 top-0 h-full w-1/2 opacity-60"
+              style={{
+                backgroundImage: `radial-gradient(circle, ${item.patternColor} 1px, transparent 1px)`,
+                backgroundSize: "12px 12px",
+              }}
+            />
 
-      {/* ===== WHITE FLOOR ===== */}
-      <div className="absolute bottom-0 left-0 w-full h-[35%] bg-white" />
+            {/* CONTENT */}
+            <div className="relative max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
+              {/* LEFT */}
+              <div data-aos="fade-right">
+                <h1
+                  className={`font-extrabold italic uppercase leading-tight
+                  text-4xl sm:text-5xl lg:text-6xl ${item.textColor}`}
+                >
+                  Product of <br /> the Month
+                </h1>
 
-      {/* ===== CONTENT ===== */}
-      <div className="relative z-10 pt-20 pb-24">
-        {/* TITLE */}
-        <div className="text-center text-white mb-14">
-          <p className="uppercase tracking-[0.25em] text-sm">
-            An Extraordinary Model Range
-          </p>
-          <h2 className="text-5xl font-bold mt-3">
-            {vehicles[realIndex].name}
-          </h2>
-        </div>
+                <div
+                  className={`flex items-center gap-4 mt-6 ${item.textColor}`}
+                >
+                  <p className="uppercase tracking-widest text-sm font-semibold">
+                    {item.tagline1}
+                  </p>
 
-        {/* ===== CAR STAGE ===== */}
-        <Swiper
-          modules={[Navigation, Autoplay]}
-          onSwiper={(s) => (swiperRef.current = s)}
-          onSlideChange={(s) => setRealIndex(s.realIndex)}
-          autoplay={{ delay: 4000, disableOnInteraction: false }}
-          loop
-          centeredSlides
-          slidesPerView={1}
-          className="overflow-visible"
-        >
-          {vehicles.map((car, index) => (
-            <SwiperSlide key={index}>
-              {({ isActive, isPrev, isNext }) => (
-                <div className="relative flex justify-center items-end h-[420px]">
-                  <img
-                    src={car.image}
-                    alt={car.name}
-                    className={`
-                      absolute bottom-0 transition-all duration-700 ease-out
-                      ${
-                        isActive
-                          ? "scale-100 z-20"
-                          : isPrev
-                          ? "-translate-x-[45%] scale-95 opacity-70"
-                          : isNext
-                          ? "translate-x-[45%] scale-95 opacity-70"
-                          : "opacity-0"
-                      }
-                    `}
-                    style={{
-                      width: "700px",
-                      filter: isActive ? "none" : "grayscale(10%)",
-                    }}
-                  />
+                  <div
+                    className={`h-10 w-[1px] ${
+                      item.textColor === "text-white"
+                        ? "bg-white"
+                        : "bg-black"
+                    }`}
+                  ></div>
 
-                  {/* SHADOW */}
-                  {isActive && (
-                    <div className="absolute bottom-6 w-[420px] h-[30px] bg-black/30 blur-xl rounded-full" />
-                  )}
+                  <p className="uppercase tracking-widest text-sm font-semibold">
+                    {item.tagline2} <br />
+                    <span className="font-extrabold">{item.name}</span>
+                  </p>
                 </div>
-              )}
-            </SwiperSlide>
-          ))}
-        </Swiper>
 
-        {/* ===== NAV BUTTONS ===== */}
-        <button
-          onClick={() => swiperRef.current.slidePrev()}
-          className="absolute left-10 top-1/2 -translate-y-1/2 z-20
-          bg-white/30 hover:bg-white/60
-          w-14 h-14 rounded-full flex items-center justify-center"
-        >
-          <FaChevronLeft size={22} />
-        </button>
+                <Link to={item.link}>
+                  <button
+                    className="mt-8 bg-red-600 hover:bg-red-700 text-white font-bold
+                    px-10 py-4 rounded-full text-lg transition-all duration-300 shadow-lg"
+                    data-aos="zoom-in"
+                    data-aos-delay="300"
+                  >
+                    KNOW MORE
+                  </button>
+                </Link>
+              </div>
 
-        <button
-          onClick={() => swiperRef.current.slideNext()}
-          className="absolute right-10 top-1/2 -translate-y-1/2 z-20
-          bg-white/30 hover:bg-white/60
-          w-14 h-14 rounded-full flex items-center justify-center"
-        >
-          <FaChevronRight size={22} />
-        </button>
-      </div>
-    </section>
+              {/* RIGHT IMAGE */}
+              <div
+                className="flex justify-center lg:justify-end"
+                data-aos="fade-left"
+              >
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-full max-w-xl object-contain drop-shadow-2xl
+                  hover:-translate-y-2 transition-transform duration-500"
+                />
+              </div>
+            </div>
+          </section>
+        </SwiperSlide>
+      ))}
+
+      {/* NAV BUTTONS */}
+      <button
+        ref={prevRef}
+        className="absolute left-6 top-1/2 -translate-y-1/2 z-20 text-blue-600"
+      >
+        <FaChevronLeft size={32} />
+      </button>
+
+      <button
+        ref={nextRef}
+        className="absolute right-6 top-1/2 -translate-y-1/2 z-20 text-blue-600"
+      >
+        <FaChevronRight size={32} />
+      </button>
+    </Swiper>
   );
 };
 

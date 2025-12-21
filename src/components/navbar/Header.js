@@ -187,10 +187,21 @@ const navigation = {
       name: "Driving School",
       to: "/driving-school",
     },
+
     // {
     //   name: "Driving School",
     //   to: "/driving-school-hyderabad",
     // },
+  ],
+  truevaluepages: [
+    {
+      name: "Buy Used Cars",
+      to: "/used-cars-sale",
+    },
+      {
+      name: "Sell A Car",
+      to: "/sell-old-cars",
+    },
   ],
 };
 
@@ -214,7 +225,7 @@ const TopHeader = () => {
       <div className="max-w-screen-xl mx-auto sm:flex items-center sm:justify-between text-sm font-light">
         <div className="flex items-center space-x-2 md:text-sm">
           <p className="font-semibold">
-            "Hyderabad's most reliable Maruti dealer"
+            Hyderabad's most reliable Maruti dealer
           </p>
         </div>
         <div className="flex items-center space-x-3">
@@ -222,7 +233,7 @@ const TopHeader = () => {
             href="mailto:srcg@gmail.com"
             className="flex items-center font-semibold "
           >
-            <FaEnvelope className="mr-1" /> gemmaruti.com@gmail.com
+            <FaEnvelope className="mr-1" /> 
           </a>
           <a
             href="https://www.facebook.com/GemMarutiOfficial/"
@@ -260,6 +271,7 @@ const MainHeader = () => {
   const [navbar, setNavbar] = useState(false);
   const [openChannels, setOpenChannels] = useState(false);
   const [openServices, setOpenServices] = useState(false);
+  const [openTruevalue, setOpenTruevalue] = useState(false);
   useEffect(() => {
     const fixedNavbar = () => {
       setNavbar(window.scrollY >= 100);
@@ -522,6 +534,82 @@ const MainHeader = () => {
                     </Transition>
                   </Popover>
 
+                  {/* TrueValue - FIXED */}
+                  <div
+                    onMouseEnter={() => setOpenTruevalue(true)}
+                    onMouseLeave={() => setOpenTruevalue(false)}
+                    className="flex"
+                  >
+                    <Popover className="flex" open={openTruevalue}>
+                      <Popover.Button
+                        className={classNames(
+                          openTruevalue
+                            ? "border-[#051641] text-red-600"
+                            : "border-transparent text-black hover:text-red-600",
+                          "relative z-10 flex hover:text-red-600 items-center transition-colors ease-out duration-200 text-sm font-medium border-b-2 -mb-px pt-px outline-none"
+                        )}
+                      >
+                        True Value
+                        {openTruevalue ? (
+                          <IoChevronUpOutline className="ml-1 h-4 w-4 text-[#051641] transition-transform duration-300" />
+                        ) : (
+                          <IoChevronDownOutline className="ml-1 h-4 w-4 text-black transition-transform duration-300" />
+                        )}
+                      </Popover.Button>
+
+                      <Transition
+                        as={Fragment}
+                        show={openTruevalue}
+                        enter="transition ease-out duration-200"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="transition ease-in duration-150"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                      >
+                        <Popover.Panel className="absolute top-full -ml-6 text-sm shadow rounded overflow-hidden w-full max-w-[130px] bg-white z-20">
+                          {navigation.truevaluepages.map((item, index) => (
+                            <Link to={item.to} key={index}>
+                              <p className="relative p-3 hover:bg-gray-100 hover:text-red-600 bg-white">
+                                {item.name}
+                              </p>
+                            </Link>
+                          ))}
+                        </Popover.Panel>
+                      </Transition>
+                    </Popover>
+                  </div>
+
+
+                  <Link
+                    to="/outlets"
+                    className="flex items-center text-sm font-medium hover:text-red-600 "
+                  >
+                    Outlets
+                  </Link>
+
+                  {/* <Link
+                    to="/careers"
+                    className="flex items-center text-sm font-medium "
+                  >
+                    Careers
+                  </Link> */}
+
+                  <Link
+                    to="/gallery"
+                    className="flex items-center text-sm font-medium hover:text-red-600"
+                  >
+                    Gallery
+                  </Link>
+
+                  <Link
+                    to="/contact-us"
+                    className="flex items-center text-sm font-medium hover:text-red-600"
+                  >
+                    Contact
+                  </Link>
+
+
                   {/* SERVICES DROPDOWN - FIXED */}
                   <div
                     onMouseEnter={() => setOpenServices(true)}
@@ -537,7 +625,7 @@ const MainHeader = () => {
                           "relative z-10 flex hover:text-red-600 items-center transition-colors ease-out duration-200 text-sm font-medium border-b-2 -mb-px pt-px outline-none"
                         )}
                       >
-                        Services
+                        More
                         {openServices ? (
                           <IoChevronUpOutline className="ml-1 h-4 w-4 text-[#051641] transition-transform duration-300" />
                         ) : (
@@ -567,34 +655,6 @@ const MainHeader = () => {
                       </Transition>
                     </Popover>
                   </div>
-
-                  <Link
-                    to="/outlets"
-                    className="flex items-center text-sm font-medium hover:text-red-600 "
-                  >
-                    Outlets
-                  </Link>
-
-                  {/* <Link
-                    to="/careers"
-                    className="flex items-center text-sm font-medium "
-                  >
-                    Careers
-                  </Link> */}
-
-                  <Link
-                    to="/gallery"
-                    className="flex items-center text-sm font-medium hover:text-red-600"
-                  >
-                    Gallery
-                  </Link>
-
-                  <Link
-                    to="/contact-us"
-                    className="flex items-center text-sm font-medium hover:text-red-600"
-                  >
-                    Contact
-                  </Link>
                 </div>
               </Popover.Group>
             </div>

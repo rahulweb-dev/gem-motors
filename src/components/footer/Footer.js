@@ -47,15 +47,15 @@ const footer = {
 function Footer() {
   return (
     <>
-      {/* <div className="bg-gray-900 py-12"> */}
-      <div className="bg-gradient-to-r from-[#cccccc] to-[#cccccc] py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 container px-5 md:px-0 mx-auto text-black">
-          <div className="col-span-1">
+      <div className="bg-gradient-to-r from-[#263F73] to-[#263F73] ">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 container px-5 md:px-0 mx-auto text-gray-200 ">
+          <div className="col-span-1 mb-10">
+            <div className="ml-14">
             <img
               src={require("../../assets/logo.png")}
-              className="h-20"
-              alt="logo"
-            />
+              className="h-20 bg-white  p-2 rounded-b-3xl  "
+              alt="logo "
+            /></div>
             <p className="flex items-start mt-3">
               <IoLocationOutline className="mr-2" fontSize={40} />
               Opp: KIMS Hospital, 64, Gachibowli - Miyapur Rd, Madhapur,
@@ -88,7 +88,7 @@ function Footer() {
               gemmaruti.com@gmail.com
             </a>
           </div>
-          <div className="col-span-1 uppercase">
+          <div className="col-span-1 uppercase md:mt-12">
             <p className=" text-xl tracking-wider">Useful links</p>
             <p className="bg-[#E3020F] h-1 mt-2 max-w-[136px] rounded-full"></p>
             <div className="mt-7 space-y-3">
@@ -103,7 +103,7 @@ function Footer() {
               ))}
             </div>
           </div>
-          <div className="col-span-1 uppercase">
+          <div className="col-span-1 uppercase  md:mt-12">
             <p className=" text-xl tracking-wider">services</p>
             <p className="bg-[#E3020F] h-1 mt-2 max-w-[96px] rounded-full"></p>
             <div className="mt-7 space-y-3">
@@ -118,7 +118,7 @@ function Footer() {
               ))}
             </div>
           </div>
-          <div className="col-span-1">
+          <div className="col-span-1 md:mt-12 mb-5">
             <p className=" text-xl tracking-wider uppercase">social links</p>
             <p className="bg-[#E3020F] h-1 mt-2 max-w-[138px] rounded-full"></p>
             <div className="mt-7 space-y-3">
@@ -160,7 +160,7 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="copyright-footer bg-slate-900 text-white py-3">
+      <div className="copyright-footer bg-slate-900 text-white py-3 ">
         <div className="container mx-auto">
           <div className="text-center md:text-left md:flex items-center justify-between">
             <p>© Copyright {new Date().getFullYear()} GEM MOTORS PVT LTD.</p>
